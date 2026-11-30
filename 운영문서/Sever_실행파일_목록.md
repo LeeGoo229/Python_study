@@ -19,7 +19,7 @@
 - Google Drive `Study_code`의 최신 `관리용` 사본(2026-11-28 추가분 포함 `Study_Python`, `Answer`)을 `app.py`와 같은 위치에 각각 `Study_Python`(노트북 126개 포함)과 `Study_Python_Answer`(모범 답안 63개)로 배치합니다.
 - 머신러닝 실습 데이터는 `Study_Python/[7] Machine_Learning/data/`(`house.price.csv`, `Study.공유.csv`, `Pinocchio.txt`, `Mall_Customers.csv`, `hr_data.csv`) 경로에 둡니다.
 - 모델 평가 실습 데이터는 `Study_Python/[8] Model_Evaluation/data/titanic.csv` 경로에 로컬 캐시로 두며, 파일이 없을 경우 `sns.load_dataset('titanic')` fallback으로 로드합니다.
-- 신용 데이터 전처리 실습(`Lv2_Python_1117_Data_Pre_processing_TASK`)과 California Housing 이론 예제의 최초 데이터 로드에는 인터넷 연결이 필요합니다.
+- 신용 데이터 전처리 실습(`Lv1_Python_1117_Data_Pre_processing_TASK`)과 California Housing 이론 예제의 최초 데이터 로드에는 인터넷 연결이 필요합니다.
 
 ## 로컬 실행 및 배포 확인
 

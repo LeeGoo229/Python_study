@@ -282,16 +282,16 @@ CURRICULUM = {
                     {
                         "key": "prep_5",
                         "title": "5. 와인 데이터 탐색과 스케일링",
-                        "theory": STUDY_PY_DIR / "[6] Preprocessing" / "Lv2_Python_1117_Data_Pre_processing_wine.ipynb",
-                        "practice": STUDY_PY_DIR / "[6] Preprocessing" / "Lv2_Python_1117_Data_Pre_processing_wine_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1117_Data_Pre_processing_wine_Answer.ipynb"
+                        "theory": STUDY_PY_DIR / "[6] Preprocessing" / "Lv1_Python_1117_Data_Pre_processing_wine.ipynb",
+                        "practice": STUDY_PY_DIR / "[6] Preprocessing" / "Lv1_Python_1117_Data_Pre_processing_wine_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1117_Data_Pre_processing_wine_Answer.ipynb"
                     },
                     {
                         "key": "prep_6",
                         "title": "6. 신용 데이터 전처리 과제",
-                        "theory": STUDY_PY_DIR / "[6] Preprocessing" / "Lv2_Python_1117_Data_Pre_processing_TASK.ipynb",
-                        "practice": STUDY_PY_DIR / "[6] Preprocessing" / "Lv2_Python_1117_Data_Pre_processing_TASK_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1117_Data_Pre_processing_TASK_Answer.ipynb"
+                        "theory": STUDY_PY_DIR / "[6] Preprocessing" / "Lv1_Python_1117_Data_Pre_processing_TASK.ipynb",
+                        "practice": STUDY_PY_DIR / "[6] Preprocessing" / "Lv1_Python_1117_Data_Pre_processing_TASK_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1117_Data_Pre_processing_TASK_Answer.ipynb"
                     }
                 ]
             },
@@ -302,205 +302,205 @@ CURRICULUM = {
                     {
                         "key": "ml_1",
                         "title": "1. 분류와 회귀",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1118_Classification_Regression.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1118_Classification_Regression_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1118_Classification_Regression_Answer.ipynb"
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1118_Classification_Regression.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1118_Classification_Regression_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1118_Classification_Regression_Answer.ipynb"
                     },
                     {
                         "key": "ml_2",
                         "title": "2. K-최근접 이웃 분류",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1118_KNN.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1118_KNN_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1118_KNN_Answer.ipynb"
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1118_KNN.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1118_KNN_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1118_KNN_Answer.ipynb"
                     },
                     {
                         "key": "ml_3",
                         "title": "3. 엔트로피와 특성 중요도",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1118_FeatureSelection_Entropy.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1118_FeatureSelection_Entropy_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1118_FeatureSelection_Entropy_Answer.ipynb"
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1118_FeatureSelection_Entropy.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1118_FeatureSelection_Entropy_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1118_FeatureSelection_Entropy_Answer.ipynb"
                     },
                     {
                         "key": "ml_4",
                         "title": "4. 의사결정나무와 랜덤 포레스트 회귀",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1118_DecisionTree_regression_house.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1118_DecisionTree_regression_house_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1118_DecisionTree_regression_house_Answer.ipynb",
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1118_DecisionTree_regression_house.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1118_DecisionTree_regression_house_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1118_DecisionTree_regression_house_Answer.ipynb",
                         "data_dir": STUDY_PY_DIR / "[7] Machine_Learning" / "data"
                     },
                     {
                         "key": "ml_5",
                         "title": "5. 단순 선형 회귀와 Diabetes 데이터",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1119_Regression.diabetes.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1119_Regression.diabetes_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1119_Regression.diabetes_Answer.ipynb"
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1119_Regression.diabetes.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1119_Regression.diabetes_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1119_Regression.diabetes_Answer.ipynb"
                     },
                     {
                         "key": "ml_6",
                         "title": "6. 다중 선형 회귀와 Iris 데이터",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1119_MultipleRegression.iris.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1119_MultipleRegression.iris_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1119_MultipleRegression.iris_Answer.ipynb"
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1119_MultipleRegression.iris.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1119_MultipleRegression.iris_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1119_MultipleRegression.iris_Answer.ipynb"
                     },
                     {
                         "key": "ml_7",
                         "title": "7. 제곱합 분해와 결정계수",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1119_SST_SSR_SSE__R2.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1119_SST_SSR_SSE__R2_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1119_SST_SSR_SSE__R2_Answer.ipynb"
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1119_SST_SSR_SSE__R2.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1119_SST_SSR_SSE__R2_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1119_SST_SSR_SSE__R2_Answer.ipynb"
                     },
                     {
                         "key": "ml_8",
                         "title": "8. 신경망 주택 가격 회귀",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1119_Regression_nn_house_price.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1119_Regression_nn_house_price_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1119_Regression_nn_house_price_Answer.ipynb",
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1119_Regression_nn_house_price.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1119_Regression_nn_house_price_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1119_Regression_nn_house_price_Answer.ipynb",
                         "data_dir": STUDY_PY_DIR / "[7] Machine_Learning" / "data"
                     },
                     {
                         "key": "ml_9",
                         "title": "9. 의사결정나무 분류 기초 (Decision Tree)",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1118_DecisionTree.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1118_DecisionTree_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1118_DecisionTree_Answer.ipynb"
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1118_DecisionTree.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1118_DecisionTree_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1118_DecisionTree_Answer.ipynb"
                     },
                     {
                         "key": "ml_10",
                         "title": "10. 의사결정나무 Study 데이터 실습 (Decision Tree Study)",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1119_DecisionTree_Study.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1119_DecisionTree_Study_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1119_DecisionTree_Study_Answer.ipynb",
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1119_DecisionTree_Study.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1119_DecisionTree_Study_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1119_DecisionTree_Study_Answer.ipynb",
                         "data_dir": STUDY_PY_DIR / "[7] Machine_Learning" / "data"
                     },
                     {
                         "key": "ml_11",
                         "title": "11. 랜덤 포레스트 분류 (Random Forest)",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1119_RandomForest.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1119_RandomForest_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1119_RandomForest_Answer.ipynb"
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1119_RandomForest.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1119_RandomForest_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1119_RandomForest_Answer.ipynb"
                     },
                     {
                         "key": "ml_12",
                         "title": "12. 특성 변환과 선형 분리 (Squared Features)",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1123_Squared_features_test.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1123_Squared_features_test_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1123_Squared_features_test_Answer.ipynb"
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1123_Squared_features_test.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1123_Squared_features_test_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1123_Squared_features_test_Answer.ipynb"
                     },
                     {
                         "key": "ml_13",
                         "title": "13. 서포트 벡터 머신 타이타닉 분류 (SVM Titanic)",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1124_SVM_Titanic.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1124_SVM_Titanic_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1124_SVM_Titanic_Answer.ipynb",
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1124_SVM_Titanic.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1124_SVM_Titanic_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1124_SVM_Titanic_Answer.ipynb",
                         "data_dir": STUDY_PY_DIR / "[8] Model_Evaluation" / "data"
                     },
                     {
                         "key": "ml_14",
                         "title": "14. K-평균 군집화와 Iris 품종 비교 (K-Means Clustering)",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1124_clustering_iris.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1124_clustering_iris_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1124_clustering_iris_Answer.ipynb"
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1124_clustering_iris.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1124_clustering_iris_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1124_clustering_iris_Answer.ipynb"
                     },
                     {
                         "key": "ml_15",
                         "title": "15. 엘보우 기법으로 최적 군집 수 찾기 (Elbow Method)",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1124_clustering_elbow.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1124_clustering_elbow_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1124_clustering_elbow_Answer.ipynb"
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1124_clustering_elbow.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1124_clustering_elbow_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1124_clustering_elbow_Answer.ipynb"
                     },
                     {
                         "key": "ml_16",
                         "title": "16. 실루엣 스코어 군집 평가 (Silhouette Score)",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1124_clustering_silhouette.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1124_clustering_silhouette_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1124_clustering_silhouette_Answer.ipynb"
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1124_clustering_silhouette.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1124_clustering_silhouette_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1124_clustering_silhouette_Answer.ipynb"
                     },
                     {
                         "key": "ml_17",
                         "title": "17. 장바구니 연관 규칙 분석 (Association Rule & Apriori)",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1124_AssociationRule.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1124_AssociationRule_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1124_AssociationRule_Answer.ipynb"
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1124_AssociationRule.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1124_AssociationRule_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1124_AssociationRule_Answer.ipynb"
                     },
                     {
                         "key": "ml_18",
                         "title": "18. 텍스트 단어 연관 규칙 분석 (Association Rule Text)",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1125_AssociationRule_Text.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1125_AssociationRule_Text_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1125_AssociationRule_Text_Answer.ipynb",
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1125_AssociationRule_Text.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1125_AssociationRule_Text_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1125_AssociationRule_Text_Answer.ipynb",
                         "data_dir": STUDY_PY_DIR / "[7] Machine_Learning" / "data"
                     },
                     {
                         "key": "ml_19",
                         "title": "19. 고객 세분화 군집 분석 (Mall Customers Clustering)",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1125_Clustering_Mall_Customers.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1125_Clustering_Mall_Customers_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1125_Clustering_Mall_Customers_Answer.ipynb",
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1125_Clustering_Mall_Customers.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1125_Clustering_Mall_Customers_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1125_Clustering_Mall_Customers_Answer.ipynb",
                         "data_dir": STUDY_PY_DIR / "[7] Machine_Learning" / "data"
                     },
                     {
                         "key": "ml_20",
                         "title": "20. PCA 기반 이상치 탐지 (PCA Anomaly Detection)",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1126_PCA_AnomalyDetection.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1126_PCA_AnomalyDetection_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1126_PCA_AnomalyDetection_Answer.ipynb"
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1126_PCA_AnomalyDetection.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1126_PCA_AnomalyDetection_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1126_PCA_AnomalyDetection_Answer.ipynb"
                     },
                     {
                         "key": "ml_21",
                         "title": "21. PCA 차원 축소와 군집·분류 비교 (PCA Dimensionality Reduction)",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1126_PCA_DR_Clustering.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1126_PCA_DR_Clustering_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1126_PCA_DR_Clustering_Answer.ipynb"
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1126_PCA_DR_Clustering.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1126_PCA_DR_Clustering_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1126_PCA_DR_Clustering_Answer.ipynb"
                     },
                     {
                         "key": "ml_22",
                         "title": "22. 에이다부스트 앙상블 분류 (AdaBoost)",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1127_AdaBoost.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1127_AdaBoost_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1127_AdaBoost_Answer.ipynb"
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1127_AdaBoost.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1127_AdaBoost_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1127_AdaBoost_Answer.ipynb"
                     },
                     {
                         "key": "ml_23",
                         "title": "23. HR 퇴사 예측 배깅 앙상블 (Bagging HR)",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1127_bagging_hr.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1127_bagging_hr_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1127_bagging_hr_Answer.ipynb",
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1127_bagging_hr.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1127_bagging_hr_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1127_bagging_hr_Answer.ipynb",
                         "data_dir": STUDY_PY_DIR / "[7] Machine_Learning" / "data"
                     },
                     {
                         "key": "ml_24",
                         "title": "24. 다양한 기반 모델 배깅과 보팅 비교 (Bagging & Voting)",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1127_bagging_knn_LR_DT.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1127_bagging_knn_LR_DT_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1127_bagging_knn_LR_DT_Answer.ipynb"
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1127_bagging_knn_LR_DT.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1127_bagging_knn_LR_DT_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1127_bagging_knn_LR_DT_Answer.ipynb"
                     },
                     {
                         "key": "ml_25",
                         "title": "25. 그래디언트 부스팅 분류 (Gradient Boosting)",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1127_ensemble_boosting_GB.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1127_ensemble_boosting_GB_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1127_ensemble_boosting_GB_Answer.ipynb"
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1127_ensemble_boosting_GB.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1127_ensemble_boosting_GB_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1127_ensemble_boosting_GB_Answer.ipynb"
                     },
                     {
                         "key": "ml_26",
                         "title": "26. LightGBM 부스팅 분류 (LightGBM)",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1127_ensemble_boosting_LightGBM.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1127_ensemble_boosting_LightGBM_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1127_ensemble_boosting_LightGBM_Answer.ipynb"
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1127_ensemble_boosting_LightGBM.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1127_ensemble_boosting_LightGBM_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1127_ensemble_boosting_LightGBM_Answer.ipynb"
                     },
                     {
                         "key": "ml_27",
                         "title": "27. XGBoost 부스팅 분류 (XGBoost)",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1127_ensemble_boosting_XGB.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1127_ensemble_boosting_XGB_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1127_ensemble_boosting_XGB_Answer.ipynb"
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1127_ensemble_boosting_XGB.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1127_ensemble_boosting_XGB_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1127_ensemble_boosting_XGB_Answer.ipynb"
                     },
                     {
                         "key": "ml_28",
                         "title": "28. 스태킹 앙상블과 OOF 메타 학습 (Stacking)",
-                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1127_ensemble_stacking.ipynb",
-                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv2_Python_1127_ensemble_stacking_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1127_ensemble_stacking_Answer.ipynb"
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1127_ensemble_stacking.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1127_ensemble_stacking_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1127_ensemble_stacking_Answer.ipynb"
                     }
                 ]
             },
@@ -511,31 +511,31 @@ CURRICULUM = {
                     {
                         "key": "eval_1",
                         "title": "1. 혼동 행렬 기초와 시각화 (Confusion Matrix 1)",
-                        "theory": STUDY_PY_DIR / "[8] Model_Evaluation" / "Lv2_Python_1120_confusion_matrix_1.ipynb",
-                        "practice": STUDY_PY_DIR / "[8] Model_Evaluation" / "Lv2_Python_1120_confusion_matrix_1_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1120_confusion_matrix_1_Answer.ipynb"
+                        "theory": STUDY_PY_DIR / "[8] Model_Evaluation" / "Lv1_Python_1120_confusion_matrix_1.ipynb",
+                        "practice": STUDY_PY_DIR / "[8] Model_Evaluation" / "Lv1_Python_1120_confusion_matrix_1_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1120_confusion_matrix_1_Answer.ipynb"
                     },
                     {
                         "key": "eval_2",
                         "title": "2. 분류 지표와 클래스 불균형 (Confusion Matrix 2 & F1)",
-                        "theory": STUDY_PY_DIR / "[8] Model_Evaluation" / "Lv2_Python_1120_confusion_matrix_2.ipynb",
-                        "practice": STUDY_PY_DIR / "[8] Model_Evaluation" / "Lv2_Python_1120_confusion_matrix_2_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1120_confusion_matrix_2_Answer.ipynb"
+                        "theory": STUDY_PY_DIR / "[8] Model_Evaluation" / "Lv1_Python_1120_confusion_matrix_2.ipynb",
+                        "practice": STUDY_PY_DIR / "[8] Model_Evaluation" / "Lv1_Python_1120_confusion_matrix_2_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1120_confusion_matrix_2_Answer.ipynb"
                     },
                     {
                         "key": "eval_3",
                         "title": "3. 로지스틱 회귀 타이타닉 생존 예측 (Logistic Regression Titanic)",
-                        "theory": STUDY_PY_DIR / "[8] Model_Evaluation" / "Lv2_Python_1120_logi_titanic.ipynb",
-                        "practice": STUDY_PY_DIR / "[8] Model_Evaluation" / "Lv2_Python_1120_logi_titanic_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1120_logi_titanic_Answer.ipynb",
+                        "theory": STUDY_PY_DIR / "[8] Model_Evaluation" / "Lv1_Python_1120_logi_titanic.ipynb",
+                        "practice": STUDY_PY_DIR / "[8] Model_Evaluation" / "Lv1_Python_1120_logi_titanic_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1120_logi_titanic_Answer.ipynb",
                         "data_dir": STUDY_PY_DIR / "[8] Model_Evaluation" / "data"
                     },
                     {
                         "key": "eval_4",
                         "title": "4. 로지스틱 회귀 유방암 실습 (Logistic Regression Breast Cancer)",
-                        "theory": STUDY_PY_DIR / "[8] Model_Evaluation" / "Lv2_Python_1120_logi_bc_P.ipynb",
-                        "practice": STUDY_PY_DIR / "[8] Model_Evaluation" / "Lv2_Python_1120_logi_bc_P_Practice.ipynb",
-                        "answer": STUDY_ANS_DIR / "Lv2_Python_1120_logi_bc_P_Answer.ipynb"
+                        "theory": STUDY_PY_DIR / "[8] Model_Evaluation" / "Lv1_Python_1120_logi_bc_P.ipynb",
+                        "practice": STUDY_PY_DIR / "[8] Model_Evaluation" / "Lv1_Python_1120_logi_bc_P_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1120_logi_bc_P_Answer.ipynb"
                     }
                 ]
             }
