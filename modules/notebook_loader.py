@@ -501,6 +501,14 @@ CURRICULUM = {
                         "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1127_ensemble_stacking.ipynb",
                         "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1127_ensemble_stacking_Practice.ipynb",
                         "answer": STUDY_ANS_DIR / "Lv1_Python_1127_ensemble_stacking_Answer.ipynb"
+                    },
+                    {
+                        "key": "ml_29",
+                        "title": "29. HR 이직 예측 앙상블 종합 실습 (Ensemble HR)",
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1130_ensemble_hr_p.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1130_ensemble_hr_p_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1130_ensemble_hr_p_Answer.ipynb",
+                        "data_dir": STUDY_PY_DIR / "[7] Machine_Learning" / "data"
                     }
                 ]
             },

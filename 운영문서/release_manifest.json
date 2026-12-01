@@ -1,5 +1,5 @@
 {
-  "default_version": "v1.5",
+  "default_version": "v1.6",
   "versions": [
     {
       "id": "v1.0",
@@ -117,12 +117,23 @@
     },
     {
       "id": "v1.5",
-      "label": "v1.5 · Lv1 파일명 일괄 통일 (2026-11-30, 최신)",
+      "label": "v1.5 · Lv1 파일명 일괄 통일 (2026-11-30)",
       "date": "2026-11-30",
       "description_file": "운영문서/버전_설명_2026-11-30.md",
       "summary": "Study_Python([6]~[8]), Study_Python_Answer 및 참조 코드·문서의 Lv2 접두사 Python 파일명·참조를 Lv1_Python_*로 일괄 통일",
       "extends": "v1.4",
       "added_units": []
+    },
+    {
+      "id": "v1.6",
+      "label": "v1.6 · HR 앙상블 실습(ml_29) 추가 (2026-12-01, 최신)",
+      "date": "2026-12-01",
+      "description_file": "운영문서/버전_설명_2026-12-01.md",
+      "summary": "[7] Machine_Learning 29(HR 이직 예측 앙상블 종합 실습: 분할 후 X_train 기준 결측 대체·인코딩 및 Voting/Bagging/RandomForest/GradientBoosting 비교) 추가",
+      "extends": "v1.5",
+      "added_units": [
+        "ml_29"
+      ]
     }
   ]
 }
