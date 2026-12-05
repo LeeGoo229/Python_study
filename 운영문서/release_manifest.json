@@ -1,5 +1,5 @@
 {
-  "default_version": "v1.6",
+  "default_version": "v1.7",
   "versions": [
     {
       "id": "v1.0",
@@ -126,13 +126,28 @@
     },
     {
       "id": "v1.6",
-      "label": "v1.6 · HR 앙상블 실습(ml_29) 추가 (2026-12-01, 최신)",
+      "label": "v1.6 · HR 앙상블 실습(ml_29) 추가 (2026-12-01)",
       "date": "2026-12-01",
       "description_file": "운영문서/버전_설명_2026-12-01.md",
       "summary": "[7] Machine_Learning 29(HR 이직 예측 앙상블 종합 실습: 분할 후 X_train 기준 결측 대체·인코딩 및 Voting/Bagging/RandomForest/GradientBoosting 비교) 추가",
       "extends": "v1.5",
       "added_units": [
         "ml_29"
+      ]
+    },
+    {
+      "id": "v1.7",
+      "label": "v1.7 · CH1 기초통계 & ML 통합 과제 5종 추가 (2026-12-05, 최신)",
+      "date": "2026-12-05",
+      "description_file": "운영문서/버전_설명_2026-12-05.md",
+      "summary": "[4] Statistics 5~6(기술통계/이상치, 방문횟수 회귀예측) 및 [7] Machine_Learning 30~32(고객 데이터 품질개선, 구매고객 EDA/시각화, 구매가능고객 예측) 3종 세트·실습 데이터·발제문서 반영",
+      "extends": "v1.6",
+      "added_units": [
+        "stat_5",
+        "stat_6",
+        "ml_30",
+        "ml_31",
+        "ml_32"
       ]
     }
   ]

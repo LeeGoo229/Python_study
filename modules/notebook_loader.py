@@ -210,6 +210,22 @@ CURRICULUM = {
                         "theory": STUDY_PY_DIR / "[4] Statistics" / "Statistics_4_inference_extension.ipynb",
                         "practice": STUDY_PY_DIR / "[4] Statistics" / "Statistics_4_inference_extension_Practice.ipynb",
                         "answer": STUDY_ANS_DIR / "Statistics_4_inference_extension_Answer.ipynb"
+                    },
+                    {
+                        "key": "stat_5",
+                        "title": "5. CH1 기초통계 통합 프로젝트 Part 1 (기술통계 및 이상치 분석)",
+                        "theory": STUDY_PY_DIR / "[4] Statistics" / "Statistics_5_CH1_Part1_Descriptive_Outliers.ipynb",
+                        "practice": STUDY_PY_DIR / "[4] Statistics" / "Statistics_5_CH1_Part1_Descriptive_Outliers_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Statistics_5_CH1_Part1_Descriptive_Outliers_Answer.ipynb",
+                        "data_dir": STUDY_PY_DIR / "[4] Statistics" / "data"
+                    },
+                    {
+                        "key": "stat_6",
+                        "title": "6. CH1 기초통계 통합 프로젝트 Part 2 (방문횟수 기반 구매금액 회귀예측)",
+                        "theory": STUDY_PY_DIR / "[4] Statistics" / "Statistics_6_CH1_Part2_Regression_Prediction.ipynb",
+                        "practice": STUDY_PY_DIR / "[4] Statistics" / "Statistics_6_CH1_Part2_Regression_Prediction_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Statistics_6_CH1_Part2_Regression_Prediction_Answer.ipynb",
+                        "data_dir": STUDY_PY_DIR / "[4] Statistics" / "data"
                     }
                 ]
             },
@@ -508,6 +524,30 @@ CURRICULUM = {
                         "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1130_ensemble_hr_p.ipynb",
                         "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1130_ensemble_hr_p_Practice.ipynb",
                         "answer": STUDY_ANS_DIR / "Lv1_Python_1130_ensemble_hr_p_Answer.ipynb",
+                        "data_dir": STUDY_PY_DIR / "[7] Machine_Learning" / "data"
+                    },
+                    {
+                        "key": "ml_30",
+                        "title": "30. CH1 통합 과제 Part 1 (고객 데이터 품질 개선)",
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1204_CH1_ML_Part1_Quality.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1204_CH1_ML_Part1_Quality_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1204_CH1_ML_Part1_Quality_Answer.ipynb",
+                        "data_dir": STUDY_PY_DIR / "[7] Machine_Learning" / "data"
+                    },
+                    {
+                        "key": "ml_31",
+                        "title": "31. CH1 통합 과제 Part 2 (구매 고객 특성 분석 및 시각화)",
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1204_CH1_ML_Part2_EDA_Viz.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1204_CH1_ML_Part2_EDA_Viz_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1204_CH1_ML_Part2_EDA_Viz_Answer.ipynb",
+                        "data_dir": STUDY_PY_DIR / "[7] Machine_Learning" / "data"
+                    },
+                    {
+                        "key": "ml_32",
+                        "title": "32. CH1 통합 과제 Part 3 (구매 가능 고객 예측 모델링)",
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1204_CH1_ML_Part3_Prediction.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1204_CH1_ML_Part3_Prediction_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Lv1_Python_1204_CH1_ML_Part3_Prediction_Answer.ipynb",
                         "data_dir": STUDY_PY_DIR / "[7] Machine_Learning" / "data"
                     }
                 ]
