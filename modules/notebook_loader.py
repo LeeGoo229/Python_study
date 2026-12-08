@@ -226,6 +226,30 @@ CURRICULUM = {
                         "practice": STUDY_PY_DIR / "[4] Statistics" / "Statistics_6_CH1_Part2_Regression_Prediction_Practice.ipynb",
                         "answer": STUDY_ANS_DIR / "Statistics_6_CH1_Part2_Regression_Prediction_Answer.ipynb",
                         "data_dir": STUDY_PY_DIR / "[4] Statistics" / "data"
+                    },
+                    {
+                        "key": "stat_7",
+                        "title": "7. [Lv2] 가설검정, 평균 비교(t-test·ANOVA) 및 범주형 검정",
+                        "theory": STUDY_PY_DIR / "[4] Statistics" / "Statistics_7_Lv2_Hypothesis_ANOVA_Chisq.ipynb",
+                        "practice": STUDY_PY_DIR / "[4] Statistics" / "Statistics_7_Lv2_Hypothesis_ANOVA_Chisq_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Statistics_7_Lv2_Hypothesis_ANOVA_Chisq_Answer.ipynb",
+                        "data_dir": STUDY_PY_DIR / "[4] Statistics" / "data"
+                    },
+                    {
+                        "key": "stat_8",
+                        "title": "8. [Lv2] 상관분석, 단순 선형 회귀모델과 잔차 분석",
+                        "theory": STUDY_PY_DIR / "[4] Statistics" / "Statistics_8_Lv2_Regression_Residual.ipynb",
+                        "practice": STUDY_PY_DIR / "[4] Statistics" / "Statistics_8_Lv2_Regression_Residual_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Statistics_8_Lv2_Regression_Residual_Answer.ipynb",
+                        "data_dir": STUDY_PY_DIR / "[4] Statistics" / "data"
+                    },
+                    {
+                        "key": "stat_9",
+                        "title": "9. [Lv2] A/B 테스트와 실험 설계 실무 (표본 크기·z-검정·의사결정)",
+                        "theory": STUDY_PY_DIR / "[4] Statistics" / "Statistics_9_Lv2_ABTest_Experiment.ipynb",
+                        "practice": STUDY_PY_DIR / "[4] Statistics" / "Statistics_9_Lv2_ABTest_Experiment_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Statistics_9_Lv2_ABTest_Experiment_Answer.ipynb",
+                        "data_dir": STUDY_PY_DIR / "[4] Statistics" / "data"
                     }
                 ]
             },
