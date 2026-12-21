@@ -1,7 +1,7 @@
 """
 app.py
 Code Study — 파이썬 및 SQL 인터랙티브 학습 플랫폼 & 대시보드
-Version: 1.8.0 (2026-12-08, Ref: Python Cheat Sheet, [0] Python Basics ~ [8] Model_Evaluation)
+Version: 2.0.0 (2026-12-21, Ref: KANT 과정 자료, 시계열 분석 및 Streamlit 웹앱 구현, SQL 실습)
 """
 
 import os
@@ -349,7 +349,7 @@ if selected_subject == "🐍 Python 실습실":
         st.progress(progress_pct)
 
         st.markdown("---")
-        st.info(f"💡 **배포 안내**: GitHub `main` 브랜치 기준 `{selected_version_id}` 스냅샷으로 실행 중입니다.")
+        st.info(f"💡 **학습 단계**: `{selected_version_id}` · 공식 참고 자료 [KANT](https://drive.google.com/drive/folders/13GMalL_BzpK_4NZCDk-w3A3-0Y6BsYss)")
 
     # [케이스 A] 치트시트 단원
     if unit_info.get("type") == "html_md":
@@ -587,7 +587,7 @@ status (VARCHAR)
             """)
             
         st.markdown("---")
-        st.info("💡 **확장 로드맵**: 추후 `Study_SQL/` 폴더에 교재 문서를 추가하면 자동으로 커리큘럼에 등록됩니다.")
+        st.info(f"💡 **SQL 실습**: {len(SQL_CURRICULUM)}개 문항 · 실제 과정의 SQL 개념을 내장 예제 데이터로 연습합니다.")
 
     st.subheader("🗄️ SQL 쿼리 인터랙티브 실습실")
     
