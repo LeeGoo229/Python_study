@@ -148,13 +148,58 @@ def _to_result(data: dict) -> Dict[str, Any]:
     }
 
 
+def _allow_local_fallback() -> bool:
+    """원격 러너 미설정 시 앱 내 직접 실행(비공개·신뢰 사용자용) 허용 여부를 반환합니다."""
+    env_val = os.environ.get("CODESTUDY_ALLOW_LOCAL_EXEC", "").strip().lower()
+    if env_val in ("1", "true", "yes", "on"):
+        return True
+    secret_val = _secret("allow_local")
+    if isinstance(secret_val, bool):
+        return secret_val
+    if isinstance(secret_val, str):
+        return secret_val.strip().lower() in ("1", "true", "yes", "on")
+    return False
+
+
+def _run_local_fallback(code: str, setup_code: str = "", data_dir: str = "") -> Dict[str, Any]:
+    """원격 러너가 없을 때 modules.python_runner로 실행하고 원격 러너와 같은 결과 형식으로 변환합니다."""
+    import io
+    from modules.python_runner import run_python_code
+
+    res = run_python_code(code, setup_code=setup_code, data_dir=data_dir)
+    images = []
+    for fig in res.get("figures") or []:
+        buf = io.BytesIO()
+        fig.savefig(buf, format="png", bbox_inches="tight")
+        images.append(buf.getvalue())
+    df = res.get("dataframe")
+    return {
+        "success": bool(res.get("success")),
+        "stdout": res.get("stdout") or "",
+        "stderr": res.get("stderr") or "",
+        "figures": [],
+        "images": images,
+        "dataframe": df,
+        "dataframes": res.get("dataframes") or ([df] if df is not None else []),
+        "namespace": {},
+        "error": res.get("error"),
+    }
+
+
 def _failure(message: str) -> Dict[str, Any]:
     return {"success": False, "stdout": "", "stderr": "", "figures": [], "images": [],
             "dataframe": None, "dataframes": [], "namespace": {}, "error": message}
 
 
 def run_learner_code(code: str, setup_code: str = "", data_dir: str = "") -> Dict[str, Any]:
-    """원격 러너에서 실행하고 run_python_code 와 같은 결과 dict 를 반환합니다. 설정 누락·오류 시 실행하지 않고 실패 dict."""
+    """원격 러너에서 실행하고 run_python_code 와 같은 결과 dict 를 반환합니다.
+
+    원격 러너가 미설정이고 allow_local 이 허용된 경우에만 앱 내 직접 실행으로 폴백합니다.
+    """
+    has_url = bool((os.environ.get("CODESTUDY_RUNNER_URL") or _secret("url") or "").strip())
+    has_token = bool((os.environ.get("CODESTUDY_RUNNER_TOKEN") or _secret("token") or "").strip())
+    if not has_url and not has_token and _allow_local_fallback():
+        return _run_local_fallback(code, setup_code=setup_code, data_dir=data_dir)
     try:
         url, token = get_config()
         body = {"code": code, "setup_code": setup_code, "files": collect_files(data_dir)}

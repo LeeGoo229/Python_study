@@ -28,6 +28,7 @@ TOKEN = "t" * 40
 def clean_env(monkeypatch):
     monkeypatch.delenv("CODESTUDY_RUNNER_URL", raising=False)
     monkeypatch.delenv("CODESTUDY_RUNNER_TOKEN", raising=False)
+    monkeypatch.delenv("CODESTUDY_ALLOW_LOCAL_EXEC", raising=False)
     monkeypatch.setattr(pe, "_secret", lambda key: None)
 
 
@@ -274,3 +275,28 @@ def test_worker_never_receives_host_paths(live, tmp_path):
     (host / "d.csv").write_text("x")
     res = pe.run_learner_code("print(DATA_DIR)", data_dir=str(host))
     assert res["success"] and "hostdata_unique" not in res["stdout"] and res["stdout"].strip().endswith("/data")
+
+
+# ---------- opt-in 앱 내 직접 실행 폴백 (비공개·신뢰 사용자용) ----------
+
+def test_local_fallback_executes_when_opted_in(monkeypatch, tmp_path):
+    monkeypatch.setenv("CODESTUDY_ALLOW_LOCAL_EXEC", "1")
+    data = tmp_path / "data"
+    data.mkdir()
+    (data / "s.csv").write_text("a,b\n1,2\n3,4\n")
+    code = (
+        "import pandas as pd, matplotlib.pyplot as plt\n"
+        "df = pd.read_csv(DATA_DIR / 's.csv')\nprint('rows', len(df))\n"
+        "plt.plot(df['a'])\ndf"
+    )
+    res = pe.run_learner_code(code, data_dir=str(data))
+    assert res["success"], res["error"]
+    assert "rows 2" in res["stdout"]
+    assert list(res["dataframe"].columns) == ["a", "b"]
+    assert res["images"] and res["images"][0].startswith(b"\x89PNG") and res["figures"] == []
+
+
+def test_local_fallback_via_secrets(monkeypatch):
+    monkeypatch.setattr(pe, "_secret", {"allow_local": True}.get)
+    res = pe.run_learner_code("1/0")
+    assert res["success"] is False and "ZeroDivisionError" in res["error"]
