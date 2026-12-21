@@ -1,5 +1,5 @@
 {
-  "default_version": "v2.0",
+  "default_version": "v3.0",
   "versions": [
     {
       "id": "v1.0",
@@ -191,6 +191,15 @@
         "streamlit_1",
         "streamlit_2"
       ]
+    },
+    {
+      "id": "v3.0",
+      "label": "v3.0 · 과목별 공부실·실습실, PostgreSQL, 계정과 진도 관리 (2026-12-21)",
+      "date": "2026-12-21",
+      "description_file": "운영문서/버전_설명_v3.0_2026-12-21.md",
+      "summary": "Python·SQL·통계학 공부실/실습실 분리, PostgreSQL 실습, 로그인·학습 진도 저장 및 두 치트시트 보강",
+      "extends": "v2.0",
+      "added_units": []
     }
   ]
 }

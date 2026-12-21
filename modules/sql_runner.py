@@ -22,6 +22,74 @@ except ImportError:
     duckdb = None
 import sqlite3
 
+# DuckDB/PostgreSQL 공용 시드 (PostgreSQL은 CREATE TEMP TABLE로 치환해 사용)
+SEED_SQL = """CREATE TABLE customers (
+    customer_id INT PRIMARY KEY,
+    name VARCHAR,
+    gender VARCHAR,
+    age INT,
+    city VARCHAR,
+    grade VARCHAR,
+    join_date DATE
+);
+INSERT INTO customers VALUES
+(1, '김철수', 'M', 28, 'Seoul', 'Gold', '2023-01-15'),
+(2, '이영희', 'F', 34, 'Busan', 'Platinum', '2022-11-20'),
+(3, '박민수', 'M', 45, 'Seoul', 'Silver', '2023-03-01'),
+(4, '최지은', 'F', 23, 'Incheon', 'Bronze', '2023-05-12'),
+(5, '정현우', 'M', 31, 'Daegu', 'Gold', '2022-08-30'),
+(6, '강서연', 'F', 29, 'Seoul', 'Silver', '2023-02-14'),
+(7, '조상원', 'M', 52, 'Busan', 'Platinum', '2021-09-05'),
+(8, '윤하은', 'F', 38, 'Seoul', 'Gold', '2022-12-01');
+
+CREATE TABLE products (
+    product_id INT PRIMARY KEY,
+    product_name VARCHAR,
+    category VARCHAR,
+    price INT,
+    stock INT
+);
+INSERT INTO products VALUES
+(101, '무선 마우스', 'Electronics', 25000, 150),
+(102, '기계식 키보드', 'Electronics', 89000, 80),
+(103, '커피 원두 1kg', 'Food', 22000, 300),
+(104, '텀블러', 'Living', 18000, 200),
+(105, '게이밍 모니터 27인치', 'Electronics', 350000, 45),
+(106, '유기농 녹차', 'Food', 15000, 120),
+(107, '노트북 거치대', 'Living', 32000, 90);
+
+CREATE TABLE orders (
+    order_id INT PRIMARY KEY,
+    customer_id INT,
+    product_id INT,
+    quantity INT,
+    order_date DATE,
+    status VARCHAR
+);
+INSERT INTO orders VALUES
+(1001, 1, 101, 2, '2023-06-01', 'COMPLETED'),
+(1002, 2, 105, 1, '2023-06-02', 'COMPLETED'),
+(1003, 1, 103, 3, '2023-06-05', 'COMPLETED'),
+(1004, 3, 102, 1, '2023-06-08', 'CANCELLED'),
+(1005, 4, 104, 2, '2023-06-10', 'COMPLETED'),
+(1006, 5, 101, 1, '2023-06-12', 'COMPLETED'),
+(1007, 2, 102, 1, '2023-06-15', 'COMPLETED'),
+(1008, 6, 106, 4, '2023-06-18', 'COMPLETED'),
+(1009, 7, 105, 2, '2023-06-20', 'COMPLETED'),
+(1010, 8, 107, 1, '2023-06-22', 'COMPLETED'),
+(1011, 1, 104, 1, '2023-06-25', 'COMPLETED'),
+(1012, 5, 103, 2, '2023-06-28', 'COMPLETED');
+"""
+
+def _sqlite_authorizer(action, arg1, arg2, db, trigger):
+    """ATTACH/DETACH와 load_extension 차단 (파일 접근·확장 로드 방지)"""
+    if action in (sqlite3.SQLITE_ATTACH, sqlite3.SQLITE_DETACH) or (
+        action == sqlite3.SQLITE_FUNCTION and (arg2 or "").lower() == "load_extension"
+    ):
+        return sqlite3.SQLITE_DENY
+    return sqlite3.SQLITE_OK
+
+
 class SQLEngine:
     def __init__(self, backend: Optional[str] = None):
         self.conn = None
@@ -40,76 +108,16 @@ class SQLEngine:
         if self.backend == "duckdb":
             self.conn = duckdb.connect(database=":memory:")
             self._seed_sample_data_duckdb()
+            # 시드 후 파일·네트워크 접근과 설정 변경을 잠근다.
+            self.conn.execute("SET enable_external_access=false")
+            self.conn.execute("SET lock_configuration=true")
         else:
             self.conn = sqlite3.connect(":memory:")
             self._seed_sample_data_sqlite()
+            self.conn.set_authorizer(_sqlite_authorizer)
             
     def _seed_sample_data_duckdb(self):
-        # 1. 고객 테이블 (customers)
-        self.conn.execute("""
-            CREATE TABLE customers (
-                customer_id INT PRIMARY KEY,
-                name VARCHAR,
-                gender VARCHAR,
-                age INT,
-                city VARCHAR,
-                grade VARCHAR,
-                join_date DATE
-            );
-            INSERT INTO customers VALUES
-            (1, '김철수', 'M', 28, 'Seoul', 'Gold', '2023-01-15'),
-            (2, '이영희', 'F', 34, 'Busan', 'Platinum', '2022-11-20'),
-            (3, '박민수', 'M', 45, 'Seoul', 'Silver', '2023-03-01'),
-            (4, '최지은', 'F', 23, 'Incheon', 'Bronze', '2023-05-12'),
-            (5, '정현우', 'M', 31, 'Daegu', 'Gold', '2022-08-30'),
-            (6, '강서연', 'F', 29, 'Seoul', 'Silver', '2023-02-14'),
-            (7, '조상원', 'M', 52, 'Busan', 'Platinum', '2021-09-05'),
-            (8, '윤하은', 'F', 38, 'Seoul', 'Gold', '2022-12-01');
-        """)
-        
-        # 2. 상품 테이블 (products)
-        self.conn.execute("""
-            CREATE TABLE products (
-                product_id INT PRIMARY KEY,
-                product_name VARCHAR,
-                category VARCHAR,
-                price INT,
-                stock INT
-            );
-            INSERT INTO products VALUES
-            (101, '무선 마우스', 'Electronics', 25000, 150),
-            (102, '기계식 키보드', 'Electronics', 89000, 80),
-            (103, '커피 원두 1kg', 'Food', 22000, 300),
-            (104, '텀블러', 'Living', 18000, 200),
-            (105, '게이밍 모니터 27인치', 'Electronics', 350000, 45),
-            (106, '유기농 녹차', 'Food', 15000, 120),
-            (107, '노트북 거치대', 'Living', 32000, 90);
-        """)
-        
-        # 3. 주문 테이블 (orders)
-        self.conn.execute("""
-            CREATE TABLE orders (
-                order_id INT PRIMARY KEY,
-                customer_id INT,
-                product_id INT,
-                quantity INT,
-                order_date DATE,
-                status VARCHAR
-            );
-            INSERT INTO orders VALUES
-            (1001, 1, 101, 2, '2023-06-01', 'COMPLETED'),
-            (1002, 2, 105, 1, '2023-06-02', 'COMPLETED'),
-            (1003, 1, 103, 3, '2023-06-05', 'COMPLETED'),
-            (1004, 3, 102, 1, '2023-06-08', 'CANCELLED'),
-            (1005, 4, 104, 2, '2023-06-10', 'COMPLETED'),
-            (1006, 5, 101, 1, '2023-06-12', 'COMPLETED'),
-            (1007, 2, 102, 1, '2023-06-15', 'COMPLETED'),
-            (1008, 6, 106, 4, '2023-06-18', 'COMPLETED'),
-            (1009, 7, 105, 2, '2023-06-20', 'COMPLETED'),
-            (1010, 8, 107, 1, '2023-06-22', 'COMPLETED'),
-            (1011, 1, 104, 1, '2023-06-25', 'COMPLETED'),
-            (1012, 5, 103, 2, '2023-06-28', 'COMPLETED');
-        """)
+        self.conn.execute(SEED_SQL)
 
     def _seed_sample_data_sqlite(self):
         cur = self.conn.cursor()

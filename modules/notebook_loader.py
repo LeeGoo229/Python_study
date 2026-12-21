@@ -961,6 +961,12 @@ def load_theory_content(unit_info: Dict[str, Any]) -> str:
         elif cell_type == "code":
             if text.strip():
                 md_parts.append(f"```python\n{text}\n```")
+                for output in cell.get("outputs", []):
+                    result = output.get("text") or output.get("data", {}).get("text/plain")
+                    if result:
+                        result_text = "".join(result) if isinstance(result, list) else str(result)
+                        if result_text.strip():
+                            md_parts.append(f"**저장된 실행 결과**\n```text\n{result_text[:5000]}\n```")
                 
     return "\n\n".join(md_parts)
 

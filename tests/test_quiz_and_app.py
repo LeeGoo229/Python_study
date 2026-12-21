@@ -204,10 +204,10 @@ def test_apptest_unit_quiz_tab_draw_fix_grade_and_redraw():
     assert not at.exception
 
     cat_select = next(sb for sb in at.sidebar.selectbox if sb.label == "대단원 선택")
-    cat_select.set_value("🐍 [0] Python Basics").run()
+    cat_select.set_value("python_basics").run()
     assert not at.exception
 
-    assert "📝 4. 개념 퀴즈" in [t.label for t in at.tabs]
+    assert "📝 개념 퀴즈" in [t.label for t in at.tabs]
 
     # 난이도 선택 ('easy')
     unit_diff_sb = next(sb for sb in at.selectbox if sb.key and sb.key.startswith("unit_quiz_diff_"))
@@ -252,11 +252,12 @@ def test_apptest_global_quiz_mode_filter_draw_hint_grade_reset():
     assert not at.exception
 
     subj = next(sc for sc in at.get("segmented_control") if sc.label == "과목 선택")
-    subj.set_value("📝 퀴즈 풀기").run()
+    subj.set_value("quiz").run()
     assert not at.exception
 
-    ver_sb = next(sb for sb in at.sidebar.selectbox if sb.label == "교육 Step / 버전 선택")
-    ver_sb.set_value("v1.0").run()
+    subject_filter = next(sb for sb in at.sidebar.selectbox if sb.label == "과목 필터")
+    subject_filter.set_value("sql").run()
+    assert not any("버전" in sb.label for sb in at.sidebar.selectbox)
     cat_sb = next(sb for sb in at.sidebar.selectbox if sb.label == "카테고리 선택")
     cat_sb.set_value("sql").run()
     diff_sb = next(sb for sb in at.sidebar.selectbox if sb.label == "난이도 선택")
@@ -300,7 +301,7 @@ def test_apptest_answer_edit_invalidates_previous_grade():
     assert not at.exception
 
     subj = next(sc for sc in at.get("segmented_control") if sc.label == "과목 선택")
-    subj.set_value("📝 퀴즈 풀기").run()
+    subj.set_value("quiz").run()
     cat_sb = next(sb for sb in at.sidebar.selectbox if sb.label == "카테고리 선택")
     cat_sb.set_value("sql").run()
 

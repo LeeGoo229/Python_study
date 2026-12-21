@@ -284,6 +284,16 @@
     font-size: 11px;
     color: #64748b;
   }
+
+  .ref-detail h3 { font-size: 15px; color: #0369a1; margin: 18px 0 6px; border-left: 4px solid #0284c7; padding-left: 8px; }
+  .ref-detail h4 { font-size: 13.5px; color: #0f172a; margin: 14px 0 4px; }
+  .ref-detail p, .ref-detail li { font-size: 12.5px; }
+  .ref-detail pre { white-space: pre-wrap; word-break: break-word; page-break-inside: auto; }
+  .ref-detail a { color: #0369a1; }
+  .ref-detail blockquote { margin: 10px 0; padding: 8px 14px; background: #f0fdf4; border-left: 4px solid #22c55e; color: #166534; border-radius: 6px; }
+  .ref-detail table { page-break-inside: auto; }
+  .ref-detail td code { word-break: break-word; }
+  .ref-detail td:first-child code { word-break: normal; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -365,7 +375,7 @@
 </div>
 
 <!-- 1. Core Python -->
-<div class="page-section">
+<div class="page-section" id="sec-1">
   <div class="section-header">
     <h2 class="section-title">1. 🐍 Core Python Cheat Sheet (핵심 문법)</h2>
     <span class="tag-badge">Language Fundamentals</span>
@@ -400,10 +410,228 @@ pos_nums = list(filter(<span class="keyword">lambda</span> x: x > <span class="n
 <span class="comment"># 2. 안전한 파일 읽기 및 가상환경 명령</span>
 <span class="keyword">with</span> open(<span class="string">"file.txt"</span>, <span class="string">"r"</span>, encoding=<span class="string">"utf-8"</span>) <span class="keyword">as</span> f:
     data = f.read()</code></pre>
+
+  <div class="ref-detail">
+  <div class="section-header"><h3 style="margin:0">📘 상세 레퍼런스 — 함수 표 · 실행 코드 · 결과 해설</h3></div>
+<p>Python은 동적 타입 언어입니다. 변수에 값을 연결하고, 함수 및 반복문은 보통 공백 4칸의 들여쓰기로 블록을 구분합니다.</p>
+<h3>핵심 문법 정리표</h3>
+<table>
+<thead>
+<tr>
+<th>함수·개념</th>
+<th>문법</th>
+<th>주요 파라미터</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>변수·자료형</td>
+<td><code>x = 10</code>, <code>type(x)</code></td>
+<td><code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code></td>
+<td>값 저장 및 자료형 확인</td>
+</tr>
+<tr>
+<td>List</td>
+<td><code>list(iterable)</code>, <code>a.append(v)</code></td>
+<td><code>iterable</code> 원소, <code>v</code> 추가 값</td>
+<td>순서가 있고 수정 가능한 컬렉션</td>
+</tr>
+<tr>
+<td>Tuple</td>
+<td><code>tuple(iterable)</code>, <code>(1, 2)</code></td>
+<td>원소, 변경 불가</td>
+<td>고정된 좌표·다중 반환값</td>
+</tr>
+<tr>
+<td>Set</td>
+<td><code>set(iterable)</code>, <code>a &amp; b</code>, <code>a.union(b)</code></td>
+<td>두 집합, <code>a - b</code> 차집합</td>
+<td>중복 제거·교집합·합집합</td>
+</tr>
+<tr>
+<td>Dictionary</td>
+<td><code>dict()</code>, <code>d.get(key, default)</code></td>
+<td>키, 기본값</td>
+<td>키로 값 검색, 평균 O(1)</td>
+</tr>
+<tr>
+<td>인덱싱·슬라이싱</td>
+<td><code>a[i]</code>, <code>a[start:stop:step]</code></td>
+<td><code>stop</code> 제외, 인덱스 0부터</td>
+<td>일부 원소 선택</td>
+</tr>
+<tr>
+<td>If / Elif / Else</td>
+<td><code>if 조건: ...</code></td>
+<td>참/거짓 조건</td>
+<td>실행 경로 분기</td>
+</tr>
+<tr>
+<td>For / <code>range()</code></td>
+<td><code>for i in range(1, 5, 2):</code></td>
+<td>시작, 종료(제외), 간격</td>
+<td>정해진 범위 반복</td>
+</tr>
+<tr>
+<td>While</td>
+<td><code>while 조건: ...</code></td>
+<td>반복 종료 조건</td>
+<td>조건이 참인 동안 반복</td>
+</tr>
+<tr>
+<td>함수·Lambda</td>
+<td><code>def add(a, b=1): ...</code>, <code>lambda x: x**2</code></td>
+<td>위치·키워드 인수, 기본값</td>
+<td>재사용 가능한 동작·익명 함수</td>
+</tr>
+<tr>
+<td>List comprehension</td>
+<td><code>[x**2 for x in a if x &gt; 0]</code></td>
+<td>반복 대상과 조건</td>
+<td>변환 및 필터링한 새 리스트</td>
+</tr>
+<tr>
+<td><code>map()</code>, <code>filter()</code></td>
+<td><code>map(fn, a)</code>, <code>filter(fn, a)</code></td>
+<td>변환/조건 함수, 반복 대상</td>
+<td>변환·추출(이터레이터 반환)</td>
+</tr>
+<tr>
+<td><code>zip()</code></td>
+<td><code>zip(a, b)</code></td>
+<td>여러 반복 대상, <code>strict=True</code> 길이 검사</td>
+<td>같은 위치끼리 튜플로 결합</td>
+</tr>
+<tr>
+<td><code>*args</code>, <code>**kwargs</code></td>
+<td><code>def f(*args, **kwargs):</code></td>
+<td>위치 인수 튜플, 키워드 딕셔너리</td>
+<td>가변 개수의 인수 받기</td>
+</tr>
+<tr>
+<td>예외 처리</td>
+<td><code>try: ... except ValueError: ...</code></td>
+<td>잡을 예외 유형</td>
+<td>오류 상황의 대체 처리</td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>class Person: ...</code>, <code>__init__(self, name)</code></td>
+<td>인스턴스 <code>self</code>, 초기값</td>
+<td>속성과 메서드 묶기</td>
+</tr>
+<tr>
+<td>Module</td>
+<td><code>import math</code>, <code>from math import sqrt</code></td>
+<td>모듈·이름</td>
+<td>다른 코드 재사용</td>
+</tr>
+<tr>
+<td>File I/O</td>
+<td><code>with open(path, 'r', encoding='utf-8') as f:</code></td>
+<td><code>r</code> 읽기, <code>w</code> 덮어쓰기, 인코딩</td>
+<td>자동으로 파일 닫기</td>
+</tr>
+<tr>
+<td>Virtual Environment</td>
+<td><code>python -m venv .venv</code></td>
+<td>생성할 디렉터리</td>
+<td>프로젝트별 라이브러리 격리</td>
+</tr>
+</tbody>
+</table>
+<h3>실습 1. 자료구조와 반복</h3>
+<pre><code class="language-python">x = 10
+nums = [1, 2, 2, 3]
+nums.append(4)
+point = (2, 5)
+print(type(x).__name__, nums[1:3], point)
+print(sorted(set(nums)))
+print({1, 2} &amp; {2, 3}, sorted({1, 2}.union({2, 3})))
+print({1, 2} - {2, 3})
+scores = {'Kim': 80, 'Lee': 90}
+print(scores.get('Park', 0))
+for i in range(1, 5, 2):
+    if i == 1:
+        print('first')
+    elif i == 3:
+        print('third')
+    else:
+        print('other')
+n = 2
+while n &gt; 0:
+    print(n)
+    n -= 1
+</code></pre>
+<p>결과 해설</p>
+<ul>
+<li><code>int [2, 2] (2, 5)</code>가 출력됩니다. 슬라이스 종료 위치 3은 포함하지 않습니다. 리스트는 수정 가능하고 튜플은 원소 대입이 불가능합니다.</li>
+<li>집합의 중복을 제거하면 <code>[1, 2, 3, 4]</code>입니다. 교집합은 <code>{2}</code>, 합집합은 <code>[1, 2, 3]</code>, 차집합은 <code>{1}</code>입니다. 집합 자체의 순서는 보장하지 않으므로 정렬이 필요하면 <code>sorted()</code>를 사용합니다.</li>
+<li>Park의 키가 없어 기본값 <code>0</code>을 얻습니다. <code>range</code>는 1과 3만 생성하고 <code>while</code>은 2, 1을 출력한 뒤 종료합니다.</li>
+</ul>
+<h3>실습 2. 함수와 컬렉션 변환</h3>
+<pre><code class="language-python">def add(a, b=1):
+    return a + b
+
+def report(*args, **kwargs):
+    return sum(args), kwargs.get('unit', 'points')
+
+nums = [-2, 1, 3]
+print(add(4), add(4, b=10))
+print([n**2 for n in nums if n &gt; 0])
+print(list(map(int, ['1', '2', '3'])))
+print(list(filter(lambda n: n &gt; 0, nums)))
+print(list(zip(['A', 'B'], [80, 90])))
+print(report(80, 90, unit='score'))
+</code></pre>
+<p>결과 해설</p>
+<ul>
+<li><code>5 14</code>에서 두 번째 호출은 기본값을 10으로 바꿉니다.</li>
+<li><code>[1, 9]</code>는 양수의 제곱, <code>[1, 2, 3]</code>은 문자열 변환, <code>[1, 3]</code>은 양수 추출 결과입니다. <code>map</code>, <code>filter</code>, <code>zip</code>은 <code>list()</code>로 감싸 실제 원소를 확인합니다.</li>
+<li><code>[('A', 80), ('B', 90)]</code>는 이름과 점수가 위치별로 연결된 값입니다. <code>zip</code> 기본 동작은 가장 짧은 입력에서 멈춥니다. <code>report</code>는 <code>(170, 'score')</code>를 반환합니다.</li>
+</ul>
+<h3>실습 3. 클래스, 모듈, 예외와 파일</h3>
+<pre><code class="language-python">from math import sqrt
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+class Person:
+    def __init__(self, name):
+        self.name = name
+
+    def greet(self):
+        return f'Hello, {self.name}'
+
+print(Person('Kim').greet(), sqrt(81))
+try:
+    print(int('abc'))
+except ValueError:
+    print('not a number')
+
+with TemporaryDirectory() as directory:
+    path = Path(directory) / 'note.txt'
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write('Python')
+    with open(path, 'r', encoding='utf-8') as f:
+        print(f.read())
+</code></pre>
+<p>결과 해설</p>
+<ul>
+<li><code>Hello, Kim 9.0</code>은 인스턴스의 이름과 표준 라이브러리 함수 결과입니다. 변환할 수 없는 문자열을 <code>int</code>로 읽으면 <code>ValueError</code>가 발생하여 <code>not a number</code>를 출력합니다.</li>
+<li><code>Python</code>은 방금 저장한 파일 내용입니다. <code>with</code> 블록을 나가면 파일은 자동으로 닫히며 임시 폴더도 삭제됩니다.</li>
+</ul>
+<h3>실습 4. 가상환경 만들기</h3>
+<p>아래 명령은 터미널에서 실습용 빈 폴더를 열어 실행합니다.</p>
+<pre><code class="language-sh">python -m venv .venv
+</code></pre>
+<p>macOS/Linux에서는 <code>source .venv/bin/activate</code>, Windows PowerShell에서는 <code>.venv\Scripts\Activate.ps1</code>로 활성화합니다. <code>python -m pip --version</code>의 경로가 <code>.venv</code> 안이면 성공입니다. 종료는 <code>deactivate</code>를 실행합니다.</p>
+<p>공식 문서: <a href="https://docs.python.org/3/tutorial/">Python 튜토리얼</a></p>
+  </div>
 </div>
 
 <!-- 2. NumPy -->
-<div class="page-section">
+<div class="page-section" id="sec-2">
   <div class="section-header">
     <h2 class="section-title">2. 🔢 NumPy Cheat Sheet (고성능 수치 연산)</h2>
     <span class="tag-badge">High Performance Array</span>
@@ -435,10 +663,166 @@ arr = np.arange(<span class="number">6</span>).reshape((<span class="number">2</
 filtered = arr[arr > <span class="number">2</span>]                  <span class="comment"># Boolean Masking</span>
 I = np.eye(<span class="number">3</span>)                            <span class="comment"># 3x3 Identity Matrix</span>
 result = arr @ I                         <span class="comment"># Matrix Multiplication</span></code></pre>
+
+  <div class="ref-detail">
+  <div class="section-header"><h3 style="margin:0">📘 상세 레퍼런스 — 함수 표 · 실행 코드 · 결과 해설</h3></div>
+<p>NumPy의 <code>ndarray</code>는 동일 자료형의 원소를 다차원 배열로 다룹니다. 설치는 <code>python -m pip install numpy</code>입니다.</p>
+<h3>핵심 코드 및 기능</h3>
+<table>
+<thead>
+<tr>
+<th>함수·개념</th>
+<th>문법</th>
+<th>주요 파라미터</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>array()</code></td>
+<td><code>np.array([1, 2, 3], dtype=float)</code></td>
+<td>데이터, <code>dtype</code></td>
+<td>배열 생성</td>
+</tr>
+<tr>
+<td><code>zeros()</code>, <code>ones()</code></td>
+<td><code>np.zeros((2, 3))</code>, <code>np.ones((2, 3))</code></td>
+<td><code>shape</code>, <code>dtype</code></td>
+<td>0 또는 1로 초기화</td>
+</tr>
+<tr>
+<td><code>arange()</code></td>
+<td><code>np.arange(0, 10, 2)</code></td>
+<td>시작, 종료(제외), 간격</td>
+<td>일정 간격 값 생성</td>
+</tr>
+<tr>
+<td><code>linspace()</code></td>
+<td><code>np.linspace(0, 1, 5)</code></td>
+<td><code>start</code>, <code>stop</code>, <code>num</code></td>
+<td>지정 개수의 균등 값(기본 종료 포함)</td>
+</tr>
+<tr>
+<td>난수</td>
+<td><code>np.random.rand(2, 3)</code>, <code>rng.random((2, 3))</code></td>
+<td>각 차원, <code>default_rng(seed)</code></td>
+<td>0 이상 1 미만 균일 난수</td>
+</tr>
+<tr>
+<td><code>eye()</code></td>
+<td><code>np.eye(3)</code></td>
+<td>행 수, <code>M</code> 열 수, <code>k</code> 대각선</td>
+<td>단위 행렬</td>
+</tr>
+<tr>
+<td>배열 속성</td>
+<td><code>a.shape</code>, <code>a.ndim</code>, <code>a.dtype</code></td>
+<td>인수 없음</td>
+<td>형상, 차원 수, 자료형 조회</td>
+</tr>
+<tr>
+<td><code>reshape()</code></td>
+<td><code>a.reshape(3, 2)</code></td>
+<td>새 형상(원소 수 동일), <code>-1</code> 자동 계산</td>
+<td>차원 재배치</td>
+</tr>
+<tr>
+<td>선택·마스킹</td>
+<td><code>a[0, 1]</code>, <code>a[:, 1:]</code>, <code>a[a &gt; 3]</code></td>
+<td>0 기반 인덱스, 슬라이스, 조건</td>
+<td>값·행·열·조건 추출</td>
+</tr>
+<tr>
+<td>브로드캐스팅</td>
+<td><code>a + 5</code>, <code>a + [10, 20, 30]</code></td>
+<td>끝 차원부터 크기 같거나 1</td>
+<td>반복문 없이 연산</td>
+</tr>
+<tr>
+<td>행렬곱</td>
+<td><code>a @ b</code>, <code>np.matmul(a, b)</code></td>
+<td>내부 차원 크기 일치</td>
+<td>선형 대수 곱셈</td>
+</tr>
+<tr>
+<td>집계</td>
+<td><code>np.sum(a, axis=0)</code>, <code>np.mean(a)</code></td>
+<td><code>axis=None</code> 전체, 0 열별, 1 행별</td>
+<td>합계·평균</td>
+</tr>
+<tr>
+<td><code>std()</code>, <code>min()</code>, <code>max()</code></td>
+<td><code>np.std(a)</code>, <code>np.min(a)</code>, <code>np.max(a)</code></td>
+<td><code>axis</code>, <code>ddof</code> 표준편차 보정</td>
+<td>퍼짐·최솟값·최댓값</td>
+</tr>
+<tr>
+<td><code>argmax()</code>, <code>argmin()</code></td>
+<td><code>np.argmax(a, axis=1)</code></td>
+<td>축, 생략하면 평탄화</td>
+<td>최댓값·최솟값의 위치</td>
+</tr>
+<tr>
+<td><code>concatenate()</code>, <code>vstack()</code></td>
+<td><code>np.concatenate((a, b), axis=0)</code>, <code>np.vstack((a, b))</code></td>
+<td>배열 묶음, 결합 축</td>
+<td>배열 연결·수직 쌓기</td>
+</tr>
+<tr>
+<td><code>split()</code></td>
+<td><code>np.split(a, 3, axis=1)</code></td>
+<td>분할 개수/인덱스, 축</td>
+<td>균등 분할</td>
+</tr>
+</tbody>
+</table>
+<h3>실습 1. 배열 생성과 형태</h3>
+<pre><code class="language-python">import numpy as np
+
+a = np.array([[1, 2, 3], [4, 5, 6]], dtype=np.int64)
+print(a.shape, a.ndim, a.dtype)
+print(a.reshape(3, 2))
+print(np.zeros((2, 3)), np.ones((2, 3)))
+print(np.arange(0, 10, 2))
+print(np.linspace(0, 1, 5))
+rng = np.random.default_rng(42)
+print(rng.random((2, 3)).round(2))
+print(np.eye(3))
+</code></pre>
+<p>결과 해설</p>
+<ul>
+<li><code>(2, 3) 2 int64</code>는 2행 3열, 2차원 정수 배열을 뜻합니다. <code>reshape</code> 결과는 <code>[[1, 2], [3, 4], [5, 6]]</code>입니다. 원소 6개는 그대로입니다.</li>
+<li><code>zeros</code>, <code>ones</code>는 각각 0과 1로 채운 2×3 배열입니다. <code>arange</code>는 <code>[0, 2, 4, 6, 8]</code>, <code>linspace</code>는 <code>[0, 0.25, 0.5, 0.75, 1]</code>입니다.</li>
+<li>난수는 시드 42로 재현할 수 있으며, <code>eye</code>는 대각선만 1인 3×3 단위행렬을 반환합니다. 전역 난수 API <code>np.random.rand(2, 3)</code>도 사용할 수 있습니다.</li>
+</ul>
+<h3>실습 2. 선택, 연산, 통계와 결합</h3>
+<pre><code class="language-python">import numpy as np
+
+a = np.array([[1, 2, 3], [4, 5, 6]])
+print(a[0, 1], a[:, 1:], a[a &gt; 3])
+print(a + 5, a + [10, 20, 30])
+b = np.array([[1], [0], [2]])
+print(a @ b)
+print(a.sum(), a.mean(axis=0), a.mean(axis=1))
+print(round(a.std(), 2), a.min(), a.max())
+print(a.argmax(), a.argmax(axis=1), a.argmin())
+print(np.concatenate((a, a), axis=1).shape)
+print(np.vstack((a, a)).shape)
+print([part.tolist() for part in np.split(a, 3, axis=1)])
+</code></pre>
+<p>결과 해설</p>
+<ul>
+<li><code>a[0, 1]</code>은 2, 슬라이스는 두 번째 열부터, 마스킹은 <code>[4, 5, 6]</code>을 추출합니다.</li>
+<li>스칼라 5는 모든 값에 더해지고 길이 3의 벡터는 각 행에 더해집니다. 행렬곱 결과는 <code>[[7], [16]]</code>이고 <code>a * a</code>는 원소별 곱셈입니다.</li>
+<li>총합은 21, 열별 평균 <code>[2.5, 3.5, 4.5]</code>, 행별 평균 <code>[2, 5]</code>, 표준편차 약 1.71, 범위는 1~6입니다. <code>argmax()</code>는 평탄화한 인덱스 5, 각 행에서는 <code>[2, 2]</code>입니다. <code>argmin()</code>은 0입니다.</li>
+<li>결합 결과는 <code>(2, 6)</code>과 <code>(4, 3)</code>이며, 열축 분할은 <code>[[[1], [4]], [[2], [5]], [[3], [6]]]</code>입니다. 균등 분할은 해당 축의 길이가 개수로 나누어떨어져야 합니다.</li>
+</ul>
+<p>공식 문서: <a href="https://numpy.org/doc/stable/user/absolute_beginners.html">NumPy 초보자 가이드</a></p>
+  </div>
 </div>
 
 <!-- 3. Pandas -->
-<div class="page-section">
+<div class="page-section" id="sec-3">
   <div class="section-header">
     <h2 class="section-title">3. 🐼 Pandas Cheat Sheet (정형 데이터 조작 및 분석)</h2>
     <span class="tag-badge">Tabular Data Wrangling</span>
@@ -468,10 +852,185 @@ result = arr @ I                         <span class="comment"># Matrix Multipli
 df = pd.read_csv(<span class="string">'file.csv'</span>)
 sub_df = df[(df[<span class="string">'A'</span>] > <span class="number">5</span>) & (df[<span class="string">'B'</span>] < <span class="number">10</span>)]
 summary = df.groupby(<span class="string">'col'</span>)[<span class="string">'value'</span>].agg([<span class="string">'sum'</span>, <span class="string">'mean'</span>])</code></pre>
+
+  <div class="ref-detail">
+  <div class="section-header"><h3 style="margin:0">📘 상세 레퍼런스 — 함수 표 · 실행 코드 · 결과 해설</h3></div>
+<p>DataFrame은 행과 이름이 있는 열로 구성된 표입니다. 한 열은 Series입니다. CSV, Excel, SQL 등 정형 데이터를 탐색하고 분석합니다. 설치는 <code>python -m pip install pandas</code>입니다.</p>
+<h3>주요 기능별 사용법</h3>
+<table>
+<thead>
+<tr>
+<th>함수·개념</th>
+<th>문법</th>
+<th>주요 파라미터</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>read_csv()</code>, <code>to_csv()</code></td>
+<td><code>pd.read_csv(path)</code>, <code>df.to_csv(path)</code></td>
+<td><code>sep</code>, <code>encoding</code>, <code>index=False</code> 저장 시</td>
+<td>CSV 읽기·쓰기</td>
+</tr>
+<tr>
+<td><code>DataFrame()</code></td>
+<td><code>pd.DataFrame({'score': [80, 90]})</code></td>
+<td>열 이름과 동일 길이 데이터</td>
+<td>표 직접 생성</td>
+</tr>
+<tr>
+<td><code>head()</code>, <code>info()</code>, <code>describe()</code></td>
+<td><code>df.head(2)</code>, <code>df.info()</code>, <code>df.describe()</code></td>
+<td>행 개수, <code>include</code> 통계 대상</td>
+<td>자료형·비결측·통계 확인</td>
+</tr>
+<tr>
+<td>속성</td>
+<td><code>df.shape</code>, <code>df.columns</code>, <code>df.dtypes</code></td>
+<td>인수 없음</td>
+<td>크기·열 이름·자료형</td>
+</tr>
+<tr>
+<td>선택</td>
+<td><code>df['score']</code>, <code>df[['name', 'score']]</code></td>
+<td>열 하나 또는 열 목록</td>
+<td>Series 또는 DataFrame</td>
+</tr>
+<tr>
+<td>불리언 마스킹</td>
+<td><code>df[(df['score'] &gt; 80) &amp; (df['team'] == 'A')]</code></td>
+<td>조건을 각각 괄호로 감싸기, <code>&amp;</code>, <code>\|</code></td>
+<td>다중 조건 필터링</td>
+</tr>
+<tr>
+<td><code>sort_values()</code></td>
+<td><code>df.sort_values('score', ascending=False)</code></td>
+<td><code>by</code>, <code>ascending</code></td>
+<td>점수 순위 정렬</td>
+</tr>
+<tr>
+<td><code>groupby()</code>, <code>agg()</code></td>
+<td><code>df.groupby('team')['score'].agg(['sum', 'mean'])</code></td>
+<td>그룹 키, 집계 함수 목록</td>
+<td>팀별 합계·평균</td>
+</tr>
+<tr>
+<td><code>pivot_table()</code></td>
+<td><code>df.pivot_table(values='score', index='team', columns='name', aggfunc='sum')</code></td>
+<td>값, 행·열 키, 함수, <code>fill_value</code></td>
+<td>교차 집계 표</td>
+</tr>
+<tr>
+<td><code>merge()</code></td>
+<td><code>pd.merge(df, other, on='id', how='inner')</code></td>
+<td>조인 키, <code>inner</code>, <code>left</code>, <code>outer</code> 등</td>
+<td>키 기반 결합</td>
+</tr>
+<tr>
+<td><code>concat()</code></td>
+<td><code>pd.concat([df, other], axis=0, ignore_index=True)</code></td>
+<td>객체 목록, <code>axis</code>, 인덱스 재생성</td>
+<td>행·열 연결</td>
+</tr>
+<tr>
+<td><code>drop()</code>, <code>rename()</code></td>
+<td><code>df.drop(columns=['date'])</code>, <code>df.rename(columns={'score': 'points'})</code></td>
+<td>열 목록/이름 매핑</td>
+<td>열 삭제·변경</td>
+</tr>
+<tr>
+<td><code>fillna()</code>, <code>dropna()</code></td>
+<td><code>df.fillna({'score': 0})</code>, <code>df.dropna(subset=['score'])</code></td>
+<td>대체값, 검사할 열</td>
+<td>결측값 대체·제거</td>
+</tr>
+<tr>
+<td><code>apply()</code></td>
+<td><code>df['score'].apply(lambda x: x * 2)</code></td>
+<td>함수</td>
+<td>원소별 사용자 정의 변환</td>
+</tr>
+<tr>
+<td><code>value_counts()</code>, <code>unique()</code></td>
+<td><code>df['team'].value_counts()</code>, <code>df['team'].unique()</code></td>
+<td>빈도 <code>normalize=True</code> 가능</td>
+<td>값별 빈도·고유값</td>
+</tr>
+<tr>
+<td><code>to_datetime()</code></td>
+<td><code>pd.to_datetime(df['date'], format='%Y-%m-%d')</code></td>
+<td>날짜 형식, <code>errors='coerce'</code></td>
+<td>문자열 날짜 변환</td>
+</tr>
+<tr>
+<td>문자열 접근자</td>
+<td><code>df['name'].str.lower()</code>, <code>.str.upper()</code>, <code>.str.contains('A')</code></td>
+<td>검색 패턴, <code>regex</code>, <code>na</code></td>
+<td>열 단위 문자열 연산</td>
+</tr>
+</tbody>
+</table>
+<h3>실습 1. 입력, 탐색 및 필터링</h3>
+<pre><code class="language-python">import pandas as pd
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+df = pd.DataFrame({
+    'id': [1, 2, 3, 4], 'team': ['A', 'A', 'B', 'B'],
+    'name': ['Kim', 'Lee', 'Park', 'Choi'],
+    'score': [80, 100, 70, None],
+    'date': ['2026-01-01'] * 4,
+})
+with TemporaryDirectory() as directory:
+    path = Path(directory) / 'scores.csv'
+    df.to_csv(path, index=False)
+    df = pd.read_csv(path)
+print(df.head(2))
+df.info()
+print(df.describe())
+print(df.shape, df.columns.tolist(), df.dtypes)
+print(df['score'].tolist())
+print(df[['name', 'score']])
+print(df[df['score'] &gt; 80]['name'].tolist())
+mask = (df['score'] &gt;= 80) &amp; (df['team'] == 'A')
+print(df[mask].sort_values('score', ascending=False))
+</code></pre>
+<p>결과 해설</p>
+<ul>
+<li>CSV를 다시 읽어도 4행 5열입니다. <code>head(2)</code>는 Kim, Lee를 보여주며 <code>info()</code>의 score 비결측 수는 3입니다. <code>describe()</code>의 score 평균은 약 83.33으로 결측값을 제외합니다.</li>
+<li>단일 조건에서 <code>['Lee']</code>, 팀 A와 80점 이상 조건을 함께 만족하는 행은 Lee(100), Kim(80) 순입니다. Python의 <code>and</code> 대신 원소별 연산자 <code>&amp;</code>를 사용합니다.</li>
+</ul>
+<h3>실습 2. 집계·조인·정제 (실습 1의 df 사용)</h3>
+<pre><code class="language-python">print(df.groupby('team')['score'].agg(['sum', 'mean']))
+print(df.pivot_table(values='score', index='team',
+                     columns='name', aggfunc='sum', fill_value=0))
+other = pd.DataFrame({'id': [1, 3], 'city': ['Seoul', 'Busan']})
+print(pd.merge(df, other, on='id', how='inner')[['name', 'city']])
+print(pd.concat([df, df], ignore_index=True).shape)
+print(df.drop(columns=['date']).columns.tolist())
+print(df.rename(columns={'score': 'points'}).columns.tolist())
+clean = df.fillna({'score': 0})
+print(clean['score'].tolist(), len(df.dropna(subset=['score'])))
+print(clean['score'].apply(lambda x: x * 2).tolist())
+print(df['team'].value_counts().to_dict(), df['team'].unique())
+print(pd.to_datetime(df['date']).dt.year.tolist())
+print(df['name'].str.lower().tolist())
+print(df['name'].str.contains('K', regex=False).tolist())
+</code></pre>
+<p>결과 해설</p>
+<ul>
+<li>A팀 합계 180, 평균 90이고 B팀은 합계 및 평균 70입니다. 피벗은 팀을 행, 이름을 열로 만들며 없는 조합을 0으로 채웁니다.</li>
+<li>내부 조인은 공통 키 1, 3만 남겨 Kim/Seoul, Park/Busan을 얻습니다. 같은 표 두 개를 행으로 이어 붙이면 <code>(8, 5)</code>입니다.</li>
+<li><code>drop</code>과 <code>rename</code>은 새 DataFrame을 반환합니다. 결측을 0으로 대체하면 <code>[80, 100, 70, 0]</code>, 결측 행을 제거하면 3행입니다. 원래 df의 결측값은 남습니다.</li>
+<li>두 배 점수는 <code>[160, 200, 140, 0]</code>이고 A/B 각각 2개입니다. 연도는 모두 2026, 이름은 소문자로 변환되며 K가 포함된 행은 Kim뿐입니다. <code>.str.upper()</code>는 반대로 대문자로 바꿉니다.</li>
+</ul>
+<p>공식 문서: <a href="https://pandas.pydata.org/docs/user_guide/10min.html">10 minutes to pandas</a></p>
+  </div>
 </div>
 
 <!-- 4. Polars -->
-<div class="page-section">
+<div class="page-section" id="sec-4">
   <div class="section-header">
     <h2 class="section-title">4. ⚡ Polars Cheat Sheet (초고속 차세대 데이터프레임)</h2>
     <span class="tag-badge">Rust-Powered & Apache Arrow</span>
@@ -504,10 +1063,170 @@ res = (
     .select(<span class="string">"name"</span>, <span class="string">"score"</span>)
     .collect()
 )</code></pre>
+
+  <div class="ref-detail">
+  <div class="section-header"><h3 style="margin:0">📘 상세 레퍼런스 — 함수 표 · 실행 코드 · 결과 해설</h3></div>
+<p>Polars는 Rust 기반의 병렬 연산 엔진과 Arrow 호환 열 중심 구조를 사용합니다. <code>pl.col()</code>로 열에 적용할 표현식을 정의하고, LazyFrame은 실행 계획을 최적화한 후 실제 데이터를 계산합니다. 설치는 <code>python -m pip install polars</code>입니다.</p>
+<h3>핵심 개념 및 문법</h3>
+<table>
+<thead>
+<tr>
+<th>함수·개념</th>
+<th>문법</th>
+<th>주요 파라미터</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DataFrame()</code></td>
+<td><code>pl.DataFrame({'score': [90, 85]})</code></td>
+<td>열 데이터, <code>schema</code></td>
+<td>정형 데이터 생성</td>
+</tr>
+<tr>
+<td>CSV·Parquet</td>
+<td><code>pl.read_csv(path)</code>, <code>pl.read_parquet(path)</code></td>
+<td>경로, CSV <code>separator</code></td>
+<td>표 읽기</td>
+</tr>
+<tr>
+<td>탐색</td>
+<td><code>df.head(2)</code>, <code>df.shape</code>, <code>df.schema</code>, <code>df.describe()</code></td>
+<td>행 개수, 속성 인수 없음</td>
+<td>크기·형식·요약 통계</td>
+</tr>
+<tr>
+<td><code>select()</code>, <code>col()</code></td>
+<td><code>df.select('name', pl.col('score'))</code></td>
+<td>열 이름, 표현식</td>
+<td>열 또는 계산 결과 선택</td>
+</tr>
+<tr>
+<td><code>filter()</code></td>
+<td><code>df.filter(pl.col('score') &gt; 80)</code></td>
+<td>불리언 표현식</td>
+<td>조건을 만족하는 행</td>
+</tr>
+<tr>
+<td><code>sort()</code></td>
+<td><code>df.sort('score', descending=True)</code></td>
+<td>정렬 키, <code>descending</code></td>
+<td>행 정렬</td>
+</tr>
+<tr>
+<td><code>with_columns()</code>, <code>alias()</code></td>
+<td><code>df.with_columns((pl.col('score') * 1.1).alias('boosted'))</code></td>
+<td>표현식, 새 이름</td>
+<td>기존 열 유지 및 파생 열 추가</td>
+</tr>
+<tr>
+<td><code>group_by()</code>, <code>agg()</code></td>
+<td><code>df.group_by('team').agg(pl.col('score').mean())</code></td>
+<td>그룹 키, 집계 표현식</td>
+<td>팀별 통계</td>
+</tr>
+<tr>
+<td><code>join()</code></td>
+<td><code>df.join(other, on='id', how='inner')</code></td>
+<td>조인 키, <code>inner</code>, <code>left</code>, <code>full</code> 등</td>
+<td>키로 표 결합</td>
+</tr>
+<tr>
+<td><code>concat()</code></td>
+<td><code>pl.concat([df, df], how='vertical')</code></td>
+<td>표 목록, <code>how</code></td>
+<td>행·열 방향 결합</td>
+</tr>
+<tr>
+<td><code>fill_null()</code>, <code>drop_nulls()</code></td>
+<td><code>df.fill_null(0)</code>, <code>df.drop_nulls(subset=['score'])</code></td>
+<td>대체값, 검사 열</td>
+<td>null 대체·제거</td>
+</tr>
+<tr>
+<td>지연 실행</td>
+<td><code>df.lazy().filter(...).collect()</code></td>
+<td>표현식, <code>collect()</code> 실행</td>
+<td>최적화한 연산 계획 실행</td>
+</tr>
+<tr>
+<td><code>scan_csv()</code></td>
+<td><code>pl.scan_csv(path).select('score').collect()</code></td>
+<td>파일 경로, 열 선택</td>
+<td>파일 단계부터 지연 처리</td>
+</tr>
+<tr>
+<td>저장</td>
+<td><code>df.write_csv(path)</code>, <code>df.write_parquet(path)</code></td>
+<td>경로, Parquet <code>compression</code></td>
+<td>CSV·압축 열 지향 파일</td>
+</tr>
+<tr>
+<td><code>unique()</code>, <code>sample()</code></td>
+<td><code>df.unique()</code>, <code>df.sample(n=2, seed=42)</code></td>
+<td><code>subset</code>, 표본 수 <code>n</code>, 시드</td>
+<td>중복 제거·표본 추출</td>
+</tr>
+</tbody>
+</table>
+<h3>실습 1. 표현식 중심 데이터 처리</h3>
+<pre><code class="language-python">import polars as pl
+
+df = pl.DataFrame({
+    'id': [1, 2, 3, 4], 'team': ['A', 'A', 'B', 'B'],
+    'name': ['Kim', 'Lee', 'Park', 'Choi'],
+    'score': [80, 100, 70, None],
+})
+print(df.head(2), df.shape, df.schema)
+print(df.select('name', 'score'))
+print(df.filter(pl.col('score') &gt; 80))
+print(df.sort('score', descending=True, nulls_last=True))
+print(df.with_columns((pl.col('score') * 1.1).alias('boosted')))
+summary = df.group_by('team').agg(
+    pl.col('score').mean().alias('avg_score')
+).sort('team')
+print(summary)
+other = pl.DataFrame({'id': [1, 3], 'city': ['Seoul', 'Busan']})
+print(df.join(other, on='id', how='inner').sort('id'))
+print(pl.concat([df, df], how='vertical').shape)
+print(df.fill_null(0), df.drop_nulls().shape)
+</code></pre>
+<p>결과 해설</p>
+<ul>
+<li>원본은 4행 4열입니다. <code>select</code>는 이름과 점수 두 열만 가져옵니다. 80 초과인 Lee만 필터링되고, 내림차순 정렬에서는 Lee가 첫 행입니다.</li>
+<li><code>boosted</code> 점수는 88, 110, 77, null입니다. 팀 평균은 A=90, B=70으로 null을 제외합니다. <code>sort('team')</code>으로 출력 순서를 고정합니다.</li>
+<li>내부 조인은 id 1, 3만 남깁니다. 세로 결합은 <code>(8, 4)</code>, null을 제거하면 <code>(3, 4)</code>입니다. 부동소수점 <code>NaN</code>은 null과 다르며 <code>fill_nan</code> 등으로 별도 처리합니다.</li>
+</ul>
+<h3>실습 2. LazyFrame과 입출력 (실습 1의 df 사용)</h3>
+<pre><code class="language-python">from pathlib import Path
+from tempfile import TemporaryDirectory
+
+plan = df.lazy().filter(pl.col('score') &gt; 80).select('name', 'score')
+print(plan.collect().rows())
+print(pl.concat([df, df]).unique().height)
+print(df.sample(n=2, seed=42).height)
+print(df.describe())
+with TemporaryDirectory() as directory:
+    csv = Path(directory) / 'scores.csv'
+    parquet = Path(directory) / 'scores.parquet'
+    df.write_csv(csv)
+    df.write_parquet(parquet)
+    print(pl.read_csv(csv).shape, pl.read_parquet(parquet).shape)
+    lazy = pl.scan_csv(csv).select('score').collect()
+    print(lazy.shape)
+</code></pre>
+<p>결과 해설</p>
+<ul>
+<li><code>plan</code>은 아직 결과 표를 계산하지 않은 계획입니다. <code>collect()</code>에서 <code>[('Lee', 100)]</code>을 얻습니다. 파일 전체가 필요하지 않으면 <code>scan_csv</code>로 시작해 읽을 열을 줄일 수 있습니다.</li>
+<li>중복 제거 후 4행, 표본은 2행입니다. CSV와 Parquet 모두 다시 읽으면 <code>(4, 4)</code>, 필요한 score만 선택한 결과는 <code>(4, 1)</code>입니다.</li>
+</ul>
+<p>공식 문서: <a href="https://docs.pola.rs/api/python/stable/reference/index.html">Polars Python API</a></p>
+  </div>
 </div>
 
 <!-- 5. Scikit-Learn -->
-<div class="page-section">
+<div class="page-section" id="sec-5">
   <div class="section-header">
     <h2 class="section-title">5. 🤖 Scikit-Learn Cheat Sheet (머신러닝 파이프라인)</h2>
     <span class="tag-badge">Classical Machine Learning</span>
@@ -559,10 +1278,202 @@ model.fit(X_train, y_train)
 print(model.score(X_test, y_test))</code></pre>
   <ul><li>[6] Preprocessing에서는 와인 스케일링과 신용 데이터 결측 처리·인코딩을 실습합니다.</li><li>[7] Machine Learning에서는 KNN, 트리 특성 중요도, 선형·신경망 회귀를 실습합니다.</li><li>분류는 정확도와 클래스별 지표를, 회귀는 MAE, MSE, R²를 확인하세요.</li></ul>
 
+
+  <div class="ref-detail">
+  <div class="section-header"><h3 style="margin:0">📘 상세 레퍼런스 — 함수 표 · 실행 코드 · 결과 해설</h3></div>
+<h3>머신러닝 모델 구축 표준 절차 (<code>Load Data → Split → Preprocess → Train → Evaluate → Save</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>함수·개념</th>
+<th>문법</th>
+<th>주요 파라미터</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>load_iris()</code></td>
+<td><code>load_iris(return_X_y=True)</code></td>
+<td><code>return_X_y</code></td>
+<td>예제 데이터와 정답 준비</td>
+</tr>
+<tr>
+<td><code>train_test_split()</code></td>
+<td><code>train_test_split(X, y, test_size=.2, stratify=y)</code></td>
+<td>테스트 비율, 시드 <code>random_state</code>, 층화</td>
+<td>훈련·테스트 분리</td>
+</tr>
+<tr>
+<td><code>StandardScaler()</code></td>
+<td><code>StandardScaler().fit_transform(X)</code></td>
+<td><code>with_mean</code>, <code>with_std</code></td>
+<td>수치형 표준화</td>
+</tr>
+<tr>
+<td><code>OneHotEncoder()</code></td>
+<td><code>OneHotEncoder(handle_unknown='ignore')</code></td>
+<td>미지 범주 처리, <code>sparse_output</code></td>
+<td>범주를 0/1 특성으로 변환</td>
+</tr>
+<tr>
+<td><code>Pipeline()</code></td>
+<td><code>Pipeline([('scale', scaler), ('model', model)])</code></td>
+<td>이름과 처리 단계 쌍</td>
+<td>전처리와 모델 묶기</td>
+</tr>
+<tr>
+<td><code>RandomForestClassifier()</code></td>
+<td><code>RandomForestClassifier(n_estimators=50)</code></td>
+<td>트리 수, <code>max_depth</code>, 시드</td>
+<td>여러 결정 트리로 분류</td>
+</tr>
+<tr>
+<td><code>KNeighborsClassifier()</code></td>
+<td><code>KNeighborsClassifier(n_neighbors=5)</code></td>
+<td>이웃 수, 거리 기준</td>
+<td>이웃 기반 분류</td>
+</tr>
+<tr>
+<td><code>LinearRegression()</code>, <code>SVC()</code></td>
+<td><code>LinearRegression()</code>, <code>SVC(C=1)</code></td>
+<td><code>fit_intercept</code>, <code>C</code>, <code>kernel</code></td>
+<td>선형 회귀, 서포트 벡터 분류</td>
+</tr>
+<tr>
+<td><code>fit()</code>, <code>predict()</code></td>
+<td><code>model.fit(X_train, y_train)</code>, <code>model.predict(X_test)</code></td>
+<td>입력 특성 X, 정답 y</td>
+<td>학습·예측</td>
+</tr>
+<tr>
+<td><code>cross_val_score()</code></td>
+<td><code>cross_val_score(pipe, X, y, cv=5)</code></td>
+<td><code>cv</code>, <code>scoring</code></td>
+<td>여러 훈련/검증 분할 평가</td>
+</tr>
+<tr>
+<td><code>GridSearchCV()</code></td>
+<td><code>GridSearchCV(pipe, {'model__n_estimators': [50, 100]}, cv=5)</code></td>
+<td>파라미터 후보, 폴드 수</td>
+<td>교차 검증으로 설정 선택</td>
+</tr>
+<tr>
+<td>분류 지표</td>
+<td><code>accuracy_score(y, pred)</code>, <code>precision_score(y, pred, average='macro')</code></td>
+<td>정답, 예측, 평균 방식</td>
+<td>정확도·정밀도·재현율(<code>recall_score</code>)·F1(<code>f1_score</code>)</td>
+</tr>
+<tr>
+<td>회귀 지표</td>
+<td><code>mean_absolute_error(y, pred)</code>, <code>mean_squared_error(y, pred)</code>, <code>r2_score(y, pred)</code></td>
+<td>정답·예측</td>
+<td>MAE·MSE·R²</td>
+</tr>
+<tr>
+<td><code>joblib.dump()</code>, <code>load()</code></td>
+<td><code>joblib.dump(model, path)</code>, <code>joblib.load(path)</code></td>
+<td>모델, 저장 경로</td>
+<td>학습 파이프라인 저장·복원</td>
+</tr>
+</tbody>
+</table>
+<h3>실습 1. 분류 모델 학습·평가·저장</h3>
+<pre><code class="language-python">from pathlib import Path
+from tempfile import TemporaryDirectory
+import joblib
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split, cross_val_score, GridSearchCV
+from sklearn.preprocessing import StandardScaler
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
+from sklearn.pipeline import Pipeline
+
+X, y = load_iris(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+pipe = Pipeline([
+    ('scaler', StandardScaler()),
+    ('model', RandomForestClassifier(random_state=42)),
+])
+scores = cross_val_score(pipe, X_train, y_train, cv=5)
+grid = GridSearchCV(pipe, {'model__n_estimators': [50, 100]}, cv=5)
+grid.fit(X_train, y_train)
+pred = grid.predict(X_test)
+print(X_train.shape, X_test.shape, scores.round(2))
+print(grid.best_params_)
+print('accuracy:', accuracy_score(y_test, pred))
+for metric in (precision_score, recall_score, f1_score):
+    print(metric.__name__, metric(y_test, pred, average='macro', zero_division=0))
+with TemporaryDirectory() as directory:
+    path = Path(directory) / 'model.pkl'
+    joblib.dump(grid.best_estimator_, path)
+    restored = joblib.load(path)
+    print((restored.predict(X_test) == pred).all())
+</code></pre>
+<p>결과 해설</p>
+<ul>
+<li>Iris 150개 중 훈련은 <code>(120, 4)</code>, 테스트는 <code>(30, 4)</code>입니다. 층화로 각 클래스 비율을 유지합니다. 5개 검증 점수와 선택된 트리 수(50 또는 100)가 출력됩니다.</li>
+<li>정확도는 전체 정답 비율이며, 정밀도는 특정 클래스로 예측한 것 중 정답 비율, 재현율은 실제 해당 클래스 중 찾은 비율입니다. F1은 정밀도·재현율의 조화평균이며 <code>macro</code>는 클래스별 지표를 동일한 비중으로 평균 냅니다.</li>
+<li>마지막 <code>True</code>는 저장한 모델의 예측이 동일하다는 뜻입니다. 테스트 데이터는 최종 평가에 사용하며, 전처리까지 Pipeline 안에서 학습하면 검증 데이터의 정보가 훈련으로 새어 들어가는 것을 방지합니다. 랜덤 포레스트는 일반적으로 표준화가 필수는 아니며 여기서는 Pipeline 구조를 학습합니다. <code>joblib.load()</code>는 신뢰하는 파일에만 사용하세요.</li>
+</ul>
+<h3>실습 2. 인코딩, KNN·SVC 및 선형 회귀</h3>
+<pre><code class="language-python">from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.svm import SVC
+from sklearn.linear_model import LinearRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+encoder = OneHotEncoder(handle_unknown='ignore', sparse_output=False)
+print(encoder.fit_transform([['A'], ['B'], ['A']]))
+print(encoder.transform([['C']]))
+X = [[0], [1], [2], [3]]
+y = [0, 0, 1, 1]
+for clf in (KNeighborsClassifier(n_neighbors=1), SVC(C=1)):
+    model = make_pipeline(StandardScaler(), clf).fit(X, y)
+    print(model.predict([[0], [3]]))
+reg = LinearRegression().fit([[1], [2], [3]], [3, 5, 7])
+pred = reg.predict([[4], [5]])
+print(pred.round(2))
+print(mean_absolute_error([9, 11], pred),
+      mean_squared_error([9, 11], pred), r2_score([9, 11], pred))
+</code></pre>
+<p>결과 해설</p>
+<ul>
+<li>인코딩 결과는 <code>[[1, 0], [0, 1], [1, 0]]</code>이며 미지 범주 C는 <code>[0, 0]</code>입니다. KNN과 SVC 모두 이 작은 학습 예제에서 <code>[0, 1]</code>을 예측합니다.</li>
+<li>선형 회귀는 y=2x+1 관계를 학습하여 <code>[9, 11]</code>을 예측합니다. MAE·MSE는 약 0, R²는 1입니다. 예제는 함수 동작을 확인하는 데 사용하며 실제 성능 평가에는 독립된 충분한 테스트 데이터가 필요합니다.</li>
+</ul>
+<h3>scikit-learn 설치와 커리큘럼 실습</h3>
+<p>설치 명령은 <code>python -m pip install "scikit-learn&gt;=1.3.0"</code>입니다.</p>
+<p>아래 예제는 Iris를 분할하고 훈련 데이터로만 표준화와 KNN을 학습합니다.</p>
+<pre><code class="language-python">from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+X, y = load_iris(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+model = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5))
+model.fit(X_train, y_train)
+print(model.score(X_test, y_test))
+</code></pre>
+<p>출력은 0~1 사이의 테스트 분류 정확도입니다. 1이면 모든 테스트 샘플을 맞췄다는 의미입니다.</p>
+<ul>
+<li>[6] Preprocessing에서는 와인 스케일링과 신용 데이터 결측 처리·인코딩을 실습합니다.</li>
+<li>[7] Machine Learning에서는 KNN, 트리 특성 중요도, 선형·신경망 회귀를 실습합니다.</li>
+<li>분류는 정확도와 클래스별 지표를, 회귀는 MAE, MSE, R²를 확인하세요.</li>
+</ul>
+<p>공식 문서: <a href="https://scikit-learn.org/stable/getting_started.html">scikit-learn 시작하기</a></p>
+  </div>
 </div>
 
 <!-- 6. PyTorch -->
-<div class="page-section">
+<div class="page-section" id="sec-6">
   <div class="section-header">
     <h2 class="section-title">6. 🔥 PyTorch Cheat Sheet (동적 신경망 및 딥러닝)</h2>
     <span class="tag-badge">Deep Learning & LLM Standard</span>
@@ -597,10 +1508,160 @@ print(model.score(X_test, y_test))</code></pre>
 model.eval()
 <span class="keyword">with</span> torch.no_grad():
     preds = model(x)</code></pre>
+
+  <div class="ref-detail">
+  <div class="section-header"><h3 style="margin:0">📘 상세 레퍼런스 — 함수 표 · 실행 코드 · 결과 해설</h3></div>
+<p>텐서는 CPU나 GPU에서 수치 연산을 수행하는 다차원 데이터입니다. Autograd는 연산의 기울기를 계산하고, 옵티마이저는 이를 이용해 모델 파라미터를 업데이트합니다. 설치는 <a href="https://pytorch.org/get-started/locally/">PyTorch 설치 안내</a>의 운영체제별 명령을 확인하세요.</p>
+<h3>PyTorch 핵심 패턴</h3>
+<table>
+<thead>
+<tr>
+<th>함수·개념</th>
+<th>문법</th>
+<th>주요 파라미터</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장치</td>
+<td><code>torch.device('cpu')</code>, <code>torch.cuda.is_available()</code></td>
+<td><code>cpu</code>, <code>cuda</code>, <code>mps</code> 등 환경별 선택</td>
+<td>계산 장치 확인·설정</td>
+</tr>
+<tr>
+<td><code>tensor()</code>, <code>zeros()</code>, <code>ones()</code></td>
+<td><code>torch.tensor([1., 2.])</code>, <code>torch.zeros((2, 3))</code></td>
+<td>데이터, 모양, <code>dtype</code>, <code>device</code></td>
+<td>텐서 생성</td>
+</tr>
+<tr>
+<td><code>matmul()</code></td>
+<td><code>torch.matmul(x, y)</code>, <code>x @ y</code></td>
+<td>내부 차원 호환 텐서</td>
+<td>행렬곱</td>
+</tr>
+<tr>
+<td>Autograd</td>
+<td><code>torch.tensor(2., requires_grad=True)</code>, <code>y.backward()</code></td>
+<td>미분 추적 여부, 스칼라 손실</td>
+<td>자동 미분(<code>x.grad</code>)</td>
+</tr>
+<tr>
+<td><code>nn.Sequential()</code></td>
+<td><code>torch.nn.Sequential(layer1, layer2)</code></td>
+<td>레이어들</td>
+<td>순차 신경망</td>
+</tr>
+<tr>
+<td><code>nn.Linear()</code>, <code>ReLU()</code></td>
+<td><code>torch.nn.Linear(10, 32)</code>, <code>torch.nn.ReLU()</code></td>
+<td>입력·출력 특성 수, <code>bias</code></td>
+<td>선형 변환·비선형 활성화</td>
+</tr>
+<tr>
+<td>손실함수</td>
+<td><code>torch.nn.MSELoss()</code>, <code>torch.nn.CrossEntropyLoss()</code></td>
+<td><code>reduction</code>, 클래스 가중치</td>
+<td>회귀 오차, 분류 오차(로짓 입력)</td>
+</tr>
+<tr>
+<td><code>optim.Adam()</code></td>
+<td><code>torch.optim.Adam(model.parameters(), lr=.001)</code></td>
+<td>학습 대상, 학습률 <code>lr</code></td>
+<td>가중치 업데이트</td>
+</tr>
+<tr>
+<td>학습 루프</td>
+<td><code>zero_grad()</code>, <code>loss.backward()</code>, <code>step()</code></td>
+<td>옵티마이저, 손실</td>
+<td>기울기 초기화→역전파→업데이트</td>
+</tr>
+<tr>
+<td>저장·로드</td>
+<td><code>torch.save(model.state_dict(), path)</code>, <code>torch.load(path, weights_only=True)</code></td>
+<td>경로, <code>map_location</code>, <code>weights_only</code>(최신 버전 기본 <code>True</code>)</td>
+<td>신뢰하는 모델 상태 저장·복원</td>
+</tr>
+<tr>
+<td>추론</td>
+<td><code>model.eval()</code>, <code>with torch.no_grad():</code></td>
+<td>평가 모드, 미분 기록 중단</td>
+<td>예측 계산</td>
+</tr>
+</tbody>
+</table>
+<h3>실습 1. 텐서와 자동 미분</h3>
+<pre><code class="language-python">import torch
+
+device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+a = torch.tensor([[1., 2.], [3., 4.]], device=device)
+b = torch.ones((2, 1), device=device)
+print(torch.zeros((2, 3)))
+print(torch.matmul(a, b))
+x = torch.tensor(2.0, requires_grad=True)
+y = x**2
+y.backward()
+print(x.grad.item())
+</code></pre>
+<p>결과 해설</p>
+<ul>
+<li>영 텐서의 모양은 2×3입니다. 행렬곱 결과는 <code>[[3], [7]]</code>입니다. 같은 장치에 있는 텐서끼리 연산합니다.</li>
+<li>y=x²를 x로 미분하면 2x입니다. x=2일 때 <code>4.0</code>이 출력됩니다. <code>backward</code>는 기울기를 누적하므로 새 학습 단계에서는 초기화가 필요합니다.</li>
+</ul>
+<h3>실습 2. 회귀 신경망 학습·저장·추론</h3>
+<pre><code class="language-python">from pathlib import Path
+from tempfile import TemporaryDirectory
+import torch
+
+torch.manual_seed(42)
+X = torch.tensor([[0.], [1.], [2.], [3.]])
+y = 2 * X + 1
+model = torch.nn.Sequential(
+    torch.nn.Linear(1, 32), torch.nn.ReLU(), torch.nn.Linear(32, 1)
+)
+criterion = torch.nn.MSELoss()
+optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
+model.train()
+for epoch in range(200):
+    optimizer.zero_grad()
+    pred = model(X)
+    loss = criterion(pred, y)
+    loss.backward()
+    optimizer.step()
+    if epoch in (0, 199):
+        print(epoch, round(loss.item(), 4))
+model.eval()
+with torch.no_grad():
+    pred = model(torch.tensor([[2.]]))
+    print('prediction:', pred.item())
+with TemporaryDirectory() as directory:
+    path = Path(directory) / 'model.pth'
+    torch.save(model.state_dict(), path)
+    restored = torch.nn.Sequential(
+        torch.nn.Linear(1, 32), torch.nn.ReLU(), torch.nn.Linear(32, 1)
+    )
+    restored.load_state_dict(torch.load(path, map_location='cpu', weights_only=True))
+    restored.eval()
+    with torch.no_grad():
+        print(torch.allclose(pred, restored(torch.tensor([[2.]]))))
+
+logits = torch.tensor([[2., 0.], [0., 2.]])
+labels = torch.tensor([0, 1])
+print(round(torch.nn.CrossEntropyLoss()(logits, labels).item(), 3))
+</code></pre>
+<p>결과 해설</p>
+<ul>
+<li>입력 X의 모양은 <code>(4, 1)</code>이고 y는 <code>[1, 3, 5, 7]</code>인 열 벡터입니다. 200회 학습하면 처음보다 손실이 줄고 x=2의 예측은 5에 가까워집니다. 매 회 새 예측과 손실을 계산한 뒤 역전파하고 가중치를 업데이트합니다.</li>
+<li><code>eval()</code>은 Dropout 등의 평가 동작을 설정하고 <code>no_grad()</code>는 미분 기록을 중지합니다. 가중치만 저장하고 동일한 구조에 복원하면 마지막 비교가 <code>True</code>입니다. 전체 모델 객체를 직렬화하는 방식도 있지만 가중치 저장을 권장합니다.</li>
+<li>분류 예제의 정답은 클래스 인덱스이며, CrossEntropyLoss에 softmax를 미리 적용하지 않습니다. 손실은 약 <code>0.127</code>입니다.</li>
+</ul>
+<p>공식 문서: <a href="https://pytorch.org/tutorials/beginner/basics/intro.html">PyTorch Learn the Basics</a></p>
+  </div>
 </div>
 
 <!-- 7. TensorFlow -->
-<div class="page-section">
+<div class="page-section" id="sec-7">
   <div class="section-header">
     <h2 class="section-title">7. 🔶 TensorFlow & Keras Cheat Sheet (엔터프라이즈 AI)</h2>
     <span class="tag-badge">Production & Edge Deployment</span>
@@ -628,10 +1689,176 @@ model.eval()
 model.save(<span class="string">'model.h5'</span>)
 converter = tf.lite.TFLiteConverter.from_keras_model(model)
 tflite_model = converter.convert()</code></pre>
+
+  <div class="ref-detail">
+  <div class="section-header"><h3 style="margin:0">📘 상세 레퍼런스 — 함수 표 · 실행 코드 · 결과 해설</h3></div>
+<p>TensorFlow는 텐서 계산과 모델 배포 기능을 제공하며 Keras는 레이어와 학습 절차를 높은 수준의 API로 묶습니다. 설치 가능한 Python 버전과 플랫폼은 <a href="https://www.tensorflow.org/install/pip">TensorFlow 설치 안내</a>를 확인하세요.</p>
+<h3>TensorFlow / Keras 워크플로우</h3>
+<table>
+<thead>
+<tr>
+<th>함수·개념</th>
+<th>문법</th>
+<th>주요 파라미터</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장치 조회</td>
+<td><code>tf.config.list_physical_devices('GPU')</code></td>
+<td>장치 유형</td>
+<td>GPU 확인</td>
+</tr>
+<tr>
+<td><code>constant()</code>, <code>reshape()</code></td>
+<td><code>tf.constant([1, 2, 3])</code>, <code>tf.reshape(x, (3, 1))</code></td>
+<td>데이터, <code>dtype</code>, 새 형상</td>
+<td>텐서 생성·재배치</td>
+</tr>
+<tr>
+<td><code>Dataset.from_tensor_slices()</code></td>
+<td><code>tf.data.Dataset.from_tensor_slices((X, y))</code></td>
+<td>입력과 정답 등 동일 길이 텐서</td>
+<td>샘플 단위 Dataset</td>
+</tr>
+<tr>
+<td><code>batch()</code>, <code>prefetch()</code></td>
+<td><code>ds.batch(32).prefetch(tf.data.AUTOTUNE)</code></td>
+<td>배치 크기, 미리 읽을 배치 수</td>
+<td>학습 데이터 공급 효율화</td>
+</tr>
+<tr>
+<td><code>Sequential()</code>, <code>Dense()</code></td>
+<td><code>tf.keras.Sequential([tf.keras.layers.Dense(64, activation='relu')])</code></td>
+<td>레이어 목록, 유닛 수, 활성화</td>
+<td>신경망 구축</td>
+</tr>
+<tr>
+<td><code>compile()</code></td>
+<td><code>model.compile(optimizer='adam', loss='sparse_categorical_crossentropy', metrics=['accuracy'])</code></td>
+<td>옵티마이저, 손실, 지표</td>
+<td>학습 설정</td>
+</tr>
+<tr>
+<td><code>EarlyStopping()</code></td>
+<td><code>tf.keras.callbacks.EarlyStopping(monitor='val_loss', patience=3, restore_best_weights=True)</code></td>
+<td>검증 지표, 대기 횟수, 최적 가중치 복원</td>
+<td>조기 종료</td>
+</tr>
+<tr>
+<td><code>TensorBoard()</code></td>
+<td><code>tf.keras.callbacks.TensorBoard(log_dir=path)</code></td>
+<td>로그 경로 (<code>tensorboard</code> 패키지 필요)</td>
+<td>학습 지표 시각화</td>
+</tr>
+<tr>
+<td><code>fit()</code></td>
+<td><code>model.fit(X, y, epochs=10, batch_size=32, validation_data=(Xv, yv))</code></td>
+<td>반복·배치 크기, 검증 데이터, <code>callbacks</code></td>
+<td>모델 학습</td>
+</tr>
+<tr>
+<td><code>evaluate()</code>, <code>predict()</code></td>
+<td><code>model.evaluate(Xtest, ytest)</code>, <code>model.predict(Xnew)</code></td>
+<td>테스트 데이터·예측 입력</td>
+<td>평가·확률 예측</td>
+</tr>
+<tr>
+<td><code>argmax()</code></td>
+<td><code>tf.argmax(preds, axis=1)</code></td>
+<td>축</td>
+<td>가장 확률이 높은 클래스</td>
+</tr>
+<tr>
+<td>Keras 저장·로드</td>
+<td><code>model.save('model.keras')</code>, <code>tf.keras.models.load_model(path)</code></td>
+<td>파일 경로</td>
+<td>모델 다시 학습·사용</td>
+</tr>
+<tr>
+<td>SavedModel</td>
+<td><code>model.export(path)</code>, <code>tf.saved_model.save(model, path)</code></td>
+<td>폴더 경로</td>
+<td>TensorFlow 추론 배포</td>
+</tr>
+<tr>
+<td>TFLite</td>
+<td><code>tf.lite.TFLiteConverter.from_saved_model(path).convert()</code></td>
+<td>SavedModel 경로, 변환 옵션</td>
+<td>경량 추론 모델 생성</td>
+</tr>
+</tbody>
+</table>
+<h3>실습 1. 텐서와 배치 데이터</h3>
+<pre><code class="language-python">import tensorflow as tf
+
+print(tf.config.list_physical_devices('GPU'))
+x = tf.constant([1, 2, 3])
+print(tf.reshape(x, (3, 1)).numpy())
+dataset = tf.data.Dataset.from_tensor_slices(x)
+dataset = dataset.batch(2).prefetch(tf.data.AUTOTUNE)
+for batch in dataset:
+    print(batch.numpy())
+</code></pre>
+<p>결과 해설</p>
+<ul>
+<li>사용 가능한 GPU가 없다면 <code>[]</code>가 표시되고 CPU로 실행할 수 있습니다. 형태 변경 결과는 <code>[[1], [2], [3]]</code>입니다.</li>
+<li>배치는 <code>[1, 2]</code>, <code>[3]</code> 두 개입니다. 마지막 배치가 작아도 기본 설정에서는 유지합니다. <code>prefetch</code>는 다음 배치를 미리 준비합니다.</li>
+</ul>
+<h3>실습 2. 분류 학습과 배포</h3>
+<pre><code class="language-python">from pathlib import Path
+from tempfile import TemporaryDirectory
+import numpy as np
+import tensorflow as tf
+
+tf.keras.utils.set_random_seed(42)
+X = np.array([[0.], [1.], [2.], [3.], [4.], [5.]], dtype='float32')
+y = np.array([0, 0, 0, 1, 1, 1])
+X_val = np.array([[0.5], [4.5]], dtype='float32')
+y_val = np.array([0, 1])
+X_test = np.array([[1.5], [3.5]], dtype='float32')
+y_test = np.array([0, 1])
+model = tf.keras.Sequential([
+    tf.keras.Input(shape=(1,)),
+    tf.keras.layers.Dense(64, activation='relu'),
+    tf.keras.layers.Dense(2, activation='softmax'),
+])
+model.compile(optimizer='adam',
+              loss='sparse_categorical_crossentropy', metrics=['accuracy'])
+early_stop = tf.keras.callbacks.EarlyStopping(
+    monitor='val_loss', patience=3, restore_best_weights=True
+)
+with TemporaryDirectory() as directory:
+    root = Path(directory)
+    log = tf.keras.callbacks.TensorBoard(log_dir=str(root / 'logs'))
+    history = model.fit(X, y, epochs=50, batch_size=2, verbose=0,
+                        validation_data=(X_val, y_val), callbacks=[early_stop, log])
+    print('loss:', round(history.history['loss'][-1], 3))
+    print('test:', model.evaluate(X_test, y_test, verbose=0))
+    preds = model.predict(X_test, verbose=0)
+    print(preds.round(3), tf.argmax(preds, axis=1).numpy())
+    model.save(root / 'model.keras')
+    restored = tf.keras.models.load_model(root / 'model.keras')
+    print(np.allclose(preds, restored.predict(X_test, verbose=0)))
+    model.export(str(root / 'saved_model'))
+    converter = tf.lite.TFLiteConverter.from_saved_model(str(root / 'saved_model'))
+    tflite_model = converter.convert()
+    (root / 'model.tflite').write_bytes(tflite_model)
+    print('TFLite bytes:', len(tflite_model))
+</code></pre>
+<p>결과 해설</p>
+<ul>
+<li>6개 훈련 샘플과 별도의 검증·테스트 각 2개를 사용합니다. 2개의 출력 유닛은 클래스 0, 1의 확률이며 각 행의 합은 약 1입니다. <code>argmax</code>는 각 행에서 가장 확률이 큰 클래스 번호를 반환합니다.</li>
+<li><code>val_loss</code>가 3회 연속 개선되지 않으면 조기 종료하며 최적 가중치를 복원합니다. <code>evaluate</code>는 테스트 손실과 정확도를 반환합니다. TensorBoard 콜백은 학습 로그를 기록합니다. <code>TensorBoard</code> 콜백은 <code>python -m pip install tensorboard</code>가 필요합니다. 이 데이터는 API 학습용이므로 실제 모델의 일반화 성능을 보장하지 않습니다(검증 환경에서는 테스트 정확도 0.5, 확률 예시 <code>[[0.418 0.582], [0.211 0.789]]</code>가 나왔으며 시드·버전에 따라 달라집니다).</li>
+<li>저장한 <code>.keras</code> 모델과 원본 예측을 비교하면 <code>True</code>입니다. SavedModel 폴더를 만들고 TFLite 변환이 성공하면 0보다 큰 바이트 수가 출력됩니다. 최근 Keras에서는 <code>.keras</code>를 모델 저장 형식으로, <code>export()</code>를 추론용 SavedModel 생성에 사용합니다. <code>.h5</code>는 기존 HDF5 형식이며, <code>tf.saved_model.save()</code> 및 <code>TFLiteConverter.from_keras_model(model)</code>도 모델 및 환경에 따라 사용할 수 있습니다.</li>
+</ul>
+<p>공식 문서: <a href="https://www.tensorflow.org/guide/keras">TensorFlow Keras 가이드</a>, <a href="https://www.tensorflow.org/tutorials/keras/save_and_load">모델 저장과 복원</a></p>
+  </div>
 </div>
 
 <!-- 8. Matplotlib -->
-<div class="page-section">
+<div class="page-section" id="sec-8">
   <div class="section-header">
     <h2 class="section-title">8. 📊 Matplotlib Cheat Sheet (데이터 시각화 기초)</h2>
     <span class="tag-badge">Data Visualization Standard</span>
@@ -661,10 +1888,138 @@ fig, ax = plt.subplots(<span class="number">2</span>, <span class="number">2</sp
 plt.plot(x, y, color=<span class="string">'red'</span>, linestyle=<span class="string">'--'</span>, marker=<span class="string">'o'</span>, linewidth=<span class="number">2</span>)
 plt.grid(<span class="keyword">True</span>, linestyle=<span class="string">'--'</span>, alpha=<span class="number">0.7</span>)
 plt.savefig(<span class="string">'plot.png'</span>, dpi=<span class="number">300</span>, bbox_inches=<span class="string">'tight'</span>)</code></pre>
+
+  <div class="ref-detail">
+  <div class="section-header"><h3 style="margin:0">📘 상세 레퍼런스 — 함수 표 · 실행 코드 · 결과 해설</h3></div>
+<p>Figure는 전체 그림이고 Axes는 그 안의 차트 영역입니다. <code>plot</code> 등은 <code>plt</code> 또는 특정 Axes에서 사용할 수 있습니다. 설치는 <code>python -m pip install matplotlib</code>입니다.</p>
+<h3>다양한 차트 생성 및 레이아웃 제어</h3>
+<table>
+<thead>
+<tr>
+<th>함수·개념</th>
+<th>문법</th>
+<th>주요 파라미터</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plot()</code></td>
+<td><code>ax.plot(x, y, marker='o')</code></td>
+<td><code>color</code>, <code>linestyle</code>, <code>marker</code>, <code>linewidth</code>, <code>label</code></td>
+<td>순서에 따른 변화</td>
+</tr>
+<tr>
+<td><code>bar()</code></td>
+<td><code>ax.bar(x, y, width=.6)</code></td>
+<td>범주, 값, 너비</td>
+<td>범주별 값 비교</td>
+</tr>
+<tr>
+<td><code>hist()</code></td>
+<td><code>ax.hist(data, bins=4)</code></td>
+<td>구간 개수 또는 경계, <code>density</code></td>
+<td>분포 빈도</td>
+</tr>
+<tr>
+<td><code>scatter()</code></td>
+<td><code>ax.scatter(x, y, s=40)</code></td>
+<td><code>s</code> 크기, <code>c</code> 색상</td>
+<td>두 수치의 관계</td>
+</tr>
+<tr>
+<td><code>pie()</code></td>
+<td><code>ax.pie(sizes, labels=labels, autopct='%1.1f%%')</code></td>
+<td>값·범주·비율 표시</td>
+<td>전체 구성비</td>
+</tr>
+<tr>
+<td><code>boxplot()</code></td>
+<td><code>ax.boxplot(data)</code></td>
+<td><code>whis</code> 수염 범위</td>
+<td>중앙값·사분위수·이상치 후보</td>
+</tr>
+<tr>
+<td><code>fill_between()</code></td>
+<td><code>ax.fill_between(x, y, alpha=.4)</code></td>
+<td>x, y1, y2(기본 0), 투명도</td>
+<td>영역 강조</td>
+</tr>
+<tr>
+<td><code>figure()</code>, <code>subplots()</code></td>
+<td><code>plt.figure(figsize=(8, 6))</code>, <code>plt.subplots(2, 2)</code></td>
+<td>행·열 개수, 인치 크기</td>
+<td>단일 Figure·다중 Axes</td>
+</tr>
+<tr>
+<td>제목·축</td>
+<td><code>ax.set_title('Trend')</code>, <code>ax.set_xlabel('Day')</code>, <code>ax.set_ylabel('Sales')</code></td>
+<td>문자열, 글꼴 크기</td>
+<td>그래프 의미 표시 (<code>plt.title</code>, <code>xlabel</code>, <code>ylabel</code>도 가능)</td>
+</tr>
+<tr>
+<td><code>legend()</code>, <code>grid()</code></td>
+<td><code>ax.legend()</code>, <code>ax.grid(True, linestyle='--')</code></td>
+<td><code>label</code>, <code>loc</code>, 투명도</td>
+<td>범례·격자 보조선</td>
+</tr>
+<tr>
+<td><code>savefig()</code>, <code>show()</code></td>
+<td><code>fig.savefig('plot.png', dpi=300, bbox_inches='tight')</code>, <code>plt.show()</code></td>
+<td>파일, 해상도, 여백</td>
+<td>저장 및 출력</td>
+</tr>
+</tbody>
+</table>
+<h3>실습 1. 네 가지 기본 차트</h3>
+<pre><code class="language-python">import matplotlib.pyplot as plt
+
+x = [1, 2, 3, 4]
+y = [10, 15, 12, 20]
+fig, ax = plt.subplots(2, 2, figsize=(8, 6), layout='constrained')
+ax[0, 0].plot(x, y, color='red', linestyle='--',
+              marker='o', linewidth=2, label='Sales')
+ax[0, 0].set(title='Trend', xlabel='Day', ylabel='Sales')
+ax[0, 0].legend()
+ax[0, 0].grid(True, linestyle='--', alpha=0.7)
+ax[0, 1].bar(x, y, width=0.6)
+ax[0, 1].set_title('By day')
+ax[1, 0].hist(y, bins=[10, 13, 16, 21])
+ax[1, 0].set_title('Distribution')
+ax[1, 1].scatter(x, y, s=40, color='teal')
+ax[1, 1].set_title('Relationship')
+fig.savefig('matplotlib_basic.png', dpi=300, bbox_inches='tight')
+plt.show()
+</code></pre>
+<p>결과 해설</p>
+<ul>
+<li>2×2 격자의 네 차트가 생성됩니다. 선 그래프는 10→15→12→20의 변화, 막대는 4일 차가 가장 높은 값임을 보여줍니다.</li>
+<li>히스토그램 각 구간의 빈도는 2, 1, 1입니다. 산점도에는 4개의 점이 표시됩니다. <code>fig.savefig</code>로 300 DPI의 PNG를 저장한 뒤 <code>show()</code>로 화면에 표시합니다.</li>
+</ul>
+<h3>실습 2. 구성비, 사분위수, 영역</h3>
+<pre><code class="language-python">import matplotlib.pyplot as plt
+
+fig, axes = plt.subplots(1, 3, figsize=(10, 4), layout='constrained')
+axes[0].pie([30, 70], labels=['A', 'B'], autopct='%1.1f%%')
+axes[0].set_title('Share')
+axes[1].boxplot([10, 12, 14, 16, 18])
+axes[1].set_title('Quartiles')
+x, y = [1, 2, 3, 4], [10, 15, 12, 20]
+axes[2].fill_between(x, y, color='skyblue', alpha=0.4)
+axes[2].set_title('Area')
+plt.show()
+</code></pre>
+<p>결과 해설</p>
+<ul>
+<li>원 그래프는 A=30%, B=70%로 표시됩니다. 상자 그림 중앙선은 14, 제1·3사분위수는 12와 16입니다. 영역 차트는 선과 y=0 사이를 채웁니다.</li>
+<li><code>plt.figure(figsize=(8, 6))</code>로 그림을 별도로 만들거나 <code>plt.title()</code> 등으로 현재 Axes를 설정할 수 있습니다. 여러 차트가 있을 때는 위처럼 Axes를 명시하면 의도한 위치에 그릴 수 있습니다.</li>
+</ul>
+<p>공식 문서: <a href="https://matplotlib.org/stable/users/explain/quick_start.html">Matplotlib Quick start</a></p>
+  </div>
 </div>
 
 <!-- 9. Seaborn -->
-<div class="page-section">
+<div class="page-section" id="sec-9">
   <div class="section-header">
     <h2 class="section-title">9. 🌊 Seaborn Cheat Sheet (통계적 데이터 시각화)</h2>
     <span class="tag-badge">Statistical Data Visualization</span>
@@ -699,6 +2054,301 @@ sns.heatmap(df.corr(numeric_only=<span class="keyword">True</span>), annot=<span
 <span class="comment"># 2. 다변량 쌍대 관계 분석 및 고해상도 저장</span>
 sns.pairplot(df, hue=<span class="string">'species'</span>, corner=<span class="keyword">True</span>, palette=<span class="string">'Set2'</span>)
 plt.savefig(<span class="string">'seaborn_analysis.png'</span>, dpi=<span class="number">300</span>, bbox_inches=<span class="string">'tight'</span>)</code></pre>
+
+  <div class="ref-detail">
+  <div class="section-header"><h3 style="margin:0">📘 상세 레퍼런스 — 함수 표 · 실행 코드 · 결과 해설</h3></div>
+<p>Seaborn은 Matplotlib 위에서 동작하며 DataFrame 열 이름을 사용해 통계 시각화를 구성합니다. 설치는 <code>python -m pip install seaborn</code>입니다. 아래 예제는 Seaborn 0.13 계열 이상 문법을 사용합니다.</p>
+<h3>주요 기능 및 API 일람표</h3>
+<table>
+<thead>
+<tr>
+<th>함수·개념</th>
+<th>문법</th>
+<th>주요 파라미터</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>set_theme()</code>, <code>color_palette()</code></td>
+<td><code>sns.set_theme(style='whitegrid')</code>, <code>sns.color_palette('Set2')</code></td>
+<td>테마, <code>font_scale</code>, <code>palette</code>, <code>as_cmap</code></td>
+<td>통일된 그래프 스타일</td>
+</tr>
+<tr>
+<td><code>scatterplot()</code></td>
+<td><code>sns.scatterplot(data=df, x='x', y='y', hue='team')</code></td>
+<td>열 이름, <code>hue</code>, <code>size</code>, <code>style</code></td>
+<td>수치의 관계와 범주 구분</td>
+</tr>
+<tr>
+<td><code>lineplot()</code></td>
+<td><code>sns.lineplot(data=df, x='x', y='y', errorbar='ci')</code></td>
+<td><code>estimator</code>, <code>errorbar</code>, <code>hue</code></td>
+<td>추세·불확실성</td>
+</tr>
+<tr>
+<td><code>relplot()</code></td>
+<td><code>sns.relplot(data=df, x='x', y='y', col='team')</code></td>
+<td><code>kind</code>, <code>col</code>, <code>row</code>, <code>hue</code></td>
+<td>관계형 여러 차트</td>
+</tr>
+<tr>
+<td><code>barplot()</code></td>
+<td><code>sns.barplot(data=df, x='team', y='y')</code></td>
+<td><code>estimator</code>, <code>errorbar</code></td>
+<td>범주별 평균(기본값)</td>
+</tr>
+<tr>
+<td><code>countplot()</code></td>
+<td><code>sns.countplot(data=df, x='team')</code></td>
+<td>범주 열, <code>hue</code></td>
+<td>범주별 관측 빈도</td>
+</tr>
+<tr>
+<td><code>boxplot()</code></td>
+<td><code>sns.boxplot(data=df, x='team', y='y')</code></td>
+<td><code>hue</code>, <code>whis</code></td>
+<td>중앙값·사분위수 비교</td>
+</tr>
+<tr>
+<td><code>violinplot()</code></td>
+<td><code>sns.violinplot(data=df, x='team', y='y', hue='group', split=True)</code></td>
+<td><code>split</code>, <code>inner</code>, <code>cut</code></td>
+<td>KDE 기반 분포 모양</td>
+</tr>
+<tr>
+<td><code>histplot()</code></td>
+<td><code>sns.histplot(data=df, x='y', bins=4, kde=True)</code></td>
+<td>구간 수, <code>kde</code>, <code>hue</code></td>
+<td>도수 분포 및 밀도</td>
+</tr>
+<tr>
+<td><code>kdeplot()</code></td>
+<td><code>sns.kdeplot(data=df, x='y', fill=True)</code></td>
+<td><code>bw_adjust</code>, <code>fill</code></td>
+<td>부드러운 확률 밀도 추정</td>
+</tr>
+<tr>
+<td><code>heatmap()</code></td>
+<td><code>sns.heatmap(df.corr(numeric_only=True), annot=True)</code></td>
+<td><code>cmap</code>, <code>fmt</code>, <code>vmin</code>, <code>vmax</code></td>
+<td>상관계수 등 수치 행렬</td>
+</tr>
+<tr>
+<td><code>pairplot()</code></td>
+<td><code>sns.pairplot(df, hue='team', corner=True)</code></td>
+<td><code>vars</code>, <code>hue</code>, <code>diag_kind</code></td>
+<td>수치 변수 쌍과 분포</td>
+</tr>
+<tr>
+<td><code>jointplot()</code></td>
+<td><code>sns.jointplot(data=df, x='x', y='y', kind='reg')</code></td>
+<td><code>kind</code>, <code>height</code></td>
+<td>산점도와 축별 분포</td>
+</tr>
+<tr>
+<td><code>regplot()</code></td>
+<td><code>sns.regplot(data=df, x='x', y='y', order=1)</code></td>
+<td>다항식 차수, <code>ci</code></td>
+<td>회귀선과 신뢰구간</td>
+</tr>
+<tr>
+<td><code>clustermap()</code></td>
+<td><code>sns.clustermap(matrix, cmap='vlag', standard_scale=1)</code></td>
+<td>행렬, 스케일링 축, 군집 거리</td>
+<td>계층 군집·히트맵</td>
+</tr>
+<tr>
+<td><code>FacetGrid()</code></td>
+<td><code>sns.FacetGrid(df, col='team').map_dataframe(sns.scatterplot, x='x', y='y')</code></td>
+<td><code>row</code>, <code>col</code>, <code>hue</code></td>
+<td>범주별 사용자 정의 차트</td>
+</tr>
+<tr>
+<td>Matplotlib 연동</td>
+<td><code>ax.set_title('Title')</code>, <code>fig.savefig(path, dpi=300)</code></td>
+<td>제목, <code>dpi</code>, <code>bbox_inches</code></td>
+<td>축 및 저장 제어</td>
+</tr>
+</tbody>
+</table>
+<h3>Seaborn 실전 예제 코드</h3>
+<h4>실습 1. 관계·범주·분포</h4>
+<pre><code class="language-python">import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+df = pd.DataFrame({
+    'team': ['A'] * 4 + ['B'] * 4,
+    'group': ['X', 'Y', 'X', 'Y'] * 2,
+    'x': [1, 2, 3, 4] * 2,
+    'y': [10, 12, 14, 16, 12, 16, 20, 24],
+})
+sns.set_theme(style='whitegrid', font_scale=1.0, palette='Set2')
+fig, axes = plt.subplots(2, 4, figsize=(14, 7), layout='constrained')
+sns.scatterplot(data=df, x='x', y='y', hue='team', ax=axes[0, 0])
+sns.lineplot(data=df, x='x', y='y', errorbar=None, ax=axes[0, 1])
+sns.barplot(data=df, x='team', y='y', errorbar=None, ax=axes[0, 2])
+sns.countplot(data=df, x='team', ax=axes[0, 3])
+sns.boxplot(data=df, x='team', y='y', ax=axes[1, 0])
+sns.violinplot(data=df, x='team', y='y', hue='group',
+               split=True, cut=0, ax=axes[1, 1])
+sns.histplot(data=df, x='y', kde=True, bins=4, ax=axes[1, 2])
+sns.kdeplot(data=df, x='y', fill=True, ax=axes[1, 3])
+fig.savefig('seaborn_basic.png', dpi=300, bbox_inches='tight')
+plt.show()
+</code></pre>
+<p>결과 해설</p>
+<ul>
+<li>산점도에서 팀별 색상이 구분됩니다. 선 그래프의 x별 평균은 11, 14, 17, 20이고 막대 그래프의 팀 평균은 A=13, B=18입니다. <code>errorbar='ci'</code>를 적용하면 추정 평균의 신뢰구간도 표시할 수 있습니다. 작은 예제에서는 평균값을 보기 위해 생략했습니다.</li>
+<li>빈도 막대는 각 팀 4개, 상자 그림 중앙값은 13과 18입니다. 바이올린은 그룹 X/Y 밀도 모양을 양쪽에 표시하며 <code>cut=0</code>으로 관측 범위 밖 연장을 막습니다.</li>
+<li>히스토그램은 구간별 빈도를, KDE는 추정 밀도를 나타냅니다. KDE 곡선의 높이는 빈도수와 단위가 다르며 표본이 적으면 불안정할 수 있습니다.</li>
+</ul>
+<h4>실습 2. 상관관계와 다변량 차트 (실습 1의 df 사용)</h4>
+<pre><code class="language-python">fig, ax = plt.subplots(figsize=(5, 4), layout='constrained')
+matrix = df[['x', 'y']].corr()
+sns.heatmap(matrix, annot=True, cmap='coolwarm', fmt='.2f',
+            vmin=-1, vmax=1, linewidths=0.5, ax=ax)
+ax.set_title('Correlation Matrix')
+
+g = sns.pairplot(df, vars=['x', 'y'], hue='team',
+                 corner=True, diag_kind='hist', palette='Set2')
+g.savefig('seaborn_pair.png', dpi=300, bbox_inches='tight')
+sns.jointplot(data=df, x='x', y='y', kind='reg')
+fig, ax = plt.subplots()
+sns.regplot(data=df, x='x', y='y', order=1, ci=None, ax=ax)
+sns.clustermap(df[['x', 'y']], cmap='vlag', standard_scale=1)
+sns.relplot(data=df, x='x', y='y', col='team', kind='scatter')
+grid = sns.FacetGrid(df, col='team')
+grid.map_dataframe(sns.scatterplot, x='x', y='y', hue='group')
+grid.add_legend()
+print(sns.color_palette('mako', n_colors=3))
+plt.show()
+</code></pre>
+<p>결과 해설</p>
+<ul>
+<li>히트맵 대각선은 1이고 x-y 상관계수는 약 0.77입니다. 양의 관계를 뜻하며 인과관계를 증명하지는 않습니다. 실제로 <code>corr(numeric_only=True)</code>는 수치 열만 대상으로 합니다.</li>
+<li>페어플롯의 대각선은 변수별 분포, 나머지 칸은 두 변수의 관계입니다. 조인트 플롯은 축별 주변 분포와 회귀선을 함께 보여줍니다. 회귀선은 전체 경향을 추정하며 <code>order=2</code> 등으로 다항식 차수를 조절할 수 있습니다.</li>
+<li>클러스터맵은 비슷한 행·열을 모아 덴드로그램을 만듭니다. <code>standard_scale=1</code>은 열별 최소·최대 범위를 0~1로 조정합니다. <code>relplot</code>과 <code>FacetGrid</code>는 A, B 팀을 별도의 패널로 구분합니다. 팔레트 함수는 3개의 RGB 색상 튜플을 출력합니다. <code>as_cmap=True</code>로 연속 컬러맵도 생성할 수 있습니다.</li>
+</ul>
+<p>공식 문서: <a href="https://seaborn.pydata.org/api.html">Seaborn API reference</a></p>
+  </div>
+</div>
+
+<!-- 10. Matplotlib vs Seaborn -->
+<div class="page-section" id="sec-10">
+  <div class="section-header">
+    <h2 class="section-title">💡 Matplotlib vs Seaborn 비교 가이드</h2>
+    <span class="tag-badge">Comparison Guide</span>
+  </div>
+  <div class="ref-detail">
+<table>
+<thead>
+<tr>
+<th>비교 항목</th>
+<th>Matplotlib 📊</th>
+<th>Seaborn 🌊</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>추상화 수준</td>
+<td>Figure, Axes 및 개별 그래픽 요소 세밀 제어</td>
+<td>통계적 시각화를 위한 고수준 인터페이스</td>
+</tr>
+<tr>
+<td>Pandas 데이터프레임 연동</td>
+<td><code>ax.scatter(df['x'], df['y'])</code></td>
+<td><code>sns.scatterplot(data=df, x='x', y='y', hue='team')</code></td>
+</tr>
+<tr>
+<td>통계 연산 기능</td>
+<td>평균·신뢰구간 등을 직접 계산해 표현 가능</td>
+<td>평균·신뢰구간·KDE·회귀선 자동 계산 지원</td>
+</tr>
+<tr>
+<td>디자인 &amp; 컬러 팔레트</td>
+<td>스타일, 배치, 색상을 자유롭게 제어</td>
+<td>테마와 통계 그래프용 팔레트 제공</td>
+</tr>
+<tr>
+<td>추천 활용 시점</td>
+<td>커스텀 레이아웃·인포그래픽·대시보드</td>
+<td>탐색적 데이터 분석(EDA)·통계 보고서</td>
+</tr>
+</tbody>
+</table>
+<h3>두 라이브러리를 결합하는 주요 문법</h3>
+<table>
+<thead>
+<tr>
+<th>함수·개념</th>
+<th>문법</th>
+<th>주요 파라미터</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>직접 막대 그래프</td>
+<td><code>ax.bar(summary.index, summary.values)</code></td>
+<td>범주, 값</td>
+<td>미리 집계한 데이터 표현</td>
+</tr>
+<tr>
+<td>통계 막대 그래프</td>
+<td><code>sns.barplot(data=df, x='team', y='score', ax=ax)</code></td>
+<td><code>estimator</code>, <code>errorbar</code>, Axes</td>
+<td>원본 데이터로 평균 자동 집계</td>
+</tr>
+<tr>
+<td><code>set_ylim()</code>, <code>annotate()</code></td>
+<td><code>ax.set_ylim(0, 110)</code>, <code>ax.annotate('Peak', (1, 90))</code></td>
+<td>축 하한·상한, 글자·좌표</td>
+<td>축 제어 및 강조</td>
+</tr>
+<tr>
+<td><code>savefig()</code></td>
+<td><code>fig.savefig('comparison.png', dpi=300, bbox_inches='tight')</code></td>
+<td>파일 경로, 해상도</td>
+<td>동일 그림 전체 저장</td>
+</tr>
+</tbody>
+</table>
+<h3>실습. 같은 데이터로 평균을 비교하기</h3>
+<pre><code class="language-python">import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = pd.DataFrame({'team': ['A', 'A', 'B', 'B'],
+                   'score': [60, 80, 80, 100]})
+summary = df.groupby('team')['score'].mean()
+sns.set_theme(style='whitegrid')
+fig, axes = plt.subplots(1, 2, figsize=(8, 4), layout='constrained')
+axes[0].bar(summary.index, summary.values, color='steelblue')
+axes[0].set_title('Matplotlib: precomputed')
+sns.barplot(data=df, x='team', y='score', errorbar=None, ax=axes[1])
+axes[1].set_title('Seaborn: automatic mean')
+for ax in axes:
+    ax.set_ylim(0, 110)
+    ax.set_ylabel('Mean score')
+axes[1].annotate('Peak: 90', xy=(1, 90), xytext=(0.5, 100),
+                 arrowprops={'arrowstyle': '-&gt;'})
+fig.savefig('comparison.png', dpi=300, bbox_inches='tight')
+plt.show()
+</code></pre>
+<p>결과 해설</p>
+<ul>
+<li>두 그래프 모두 A=70, B=90이라는 동일한 평균을 보여줍니다. 왼쪽은 Pandas로 먼저 계산하고, 오른쪽은 Seaborn이 원본 데이터에서 평균을 계산합니다.</li>
+<li>오른쪽 차트에도 Matplotlib의 축 범위 설정과 주석 함수를 적용할 수 있습니다. 신뢰구간을 표시하려면 <code>errorbar='ci'</code>를 사용하고, 합계를 비교할 때는 <code>estimator='sum'</code>으로 지정합니다.</li>
+</ul>
+<blockquote>
+<p><strong>실무 권장 시너지 전략</strong><br />
+Seaborn으로 통계 차트를 빠르게 만든 후 Matplotlib의 <code>set_title()</code>, <code>set_ylim()</code>, <code>annotate()</code>, <code>savefig()</code>로 제목, 축 범위, 주석 및 저장을 제어합니다.</p>
+</blockquote>
+<p>공식 문서: <a href="https://matplotlib.org/stable/users/explain/quick_start.html">Matplotlib</a>, <a href="https://seaborn.pydata.org/api.html">Seaborn</a></p>
+  </div>
 </div>
 
 </body>

@@ -1,4 +1,4 @@
-# 💻 Code Study — 인터랙티브 코딩 & 데이터 분석 학습 플랫폼
+# 💻 Code Study — Python · SQL · 통계학 공부실 및 실습실 (v3.0)
 
 > **Python 데이터 분석 & 시각화 & 기초 통계 & SQL 쿼리 실습을 한곳에서 제공하는 인터랙티브 웹 대시보드**
 >
@@ -9,20 +9,20 @@
 ## 🌟 주요 특징
 
 1. **원스톱 인터랙티브 학습 환경 (Zero-Setup)**:
-   - 로컬에 Python이나 Jupyter Notebook을 설치하지 않아도, 웹 브라우저에서 바로 **이론 학습 ➔ 문제 풀이 ➔ 실시간 코드 실행 ➔ 모범 답안 비교**가 가능합니다.
+   - Python, SQL, 통계학 각각의 공부실에서 이론·예제·치트시트를 열람하고, 실습실에서 문제 풀이와 모범 답안을 비교합니다. Python 코드 실행은 별도 격리 서비스 설정을 통해 제공합니다.
 2. **주피터 노트북 246종 커리큘럼 연동**:
    - `Study_Python`의 핵심 개념과 연습문제(`_Practice.ipynb`), 그리고 `Study_Python_Answer`의 모범 답안(`_Answer.ipynb`)이 실시간 동기화됩니다.
    - v2.0 카탈로그에는 이론·실습 164개와 답안 82개, 총 246개 노트북(82개 실습 단원 + Reference 1개 = 83개 항목)이 등록되어 있습니다. 공식 참고 자료는 KANT `3_Learning/KANT`를 기준으로 합니다.
-   - 사이드바에서 릴리즈 버전(`v1.0`~`v2.0`)을 전환하며 단계별 커리큘럼과 버전 설명을 열람할 수 있습니다.
-3. **인메모리 SQL 실습실 (DuckDB/SQLite 내장)**:
-   - 복잡한 데이터베이스 서버 설치 없이도 브라우저에서 바로 `SELECT`, `JOIN`, `GROUP BY`, `CTE(WITH)`, `윈도우 함수(RANK/SUM OVER/LAG/ROW_NUMBER)` 등 실전 SQL 쿼리(10문항)를 실행하고 결과를 데이터프레임으로 확인할 수 있습니다.
+   - 공부실과 실습실의 선택 단원이 연동되며, 내부 릴리즈 매니페스트의 최신 커리큘럼을 표시합니다.
+3. **SQL 공부실 및 실습실 (DuckDB/SQLite 및 PostgreSQL)**:
+   - 내장 DuckDB·SQLite와 연결 설정된 PostgreSQL에서 실전 SQL 10문항을 연습합니다. 로그인한 학습자는 PostgreSQL 세션별 임시 실습 테이블을 초기화할 수 있습니다. PostgreSQL 쿼리 치트시트는 표·실행 예제·결과 해설을 MD·HTML·PDF로 제공합니다.
 4. **라인별 코드 Diff 비교**:
    - 내가 작성한 코드와 모범 답안을 한눈에 비교해 다른 점과 개선점을 파악할 수 있습니다.
 5. **학습 진도율 관리**:
-   - 단원별 완료 체크박스와 실시간 프로그레스 바를 지원합니다.
-6. **초보자 친화적 개념 퀴즈 v2 (`📝 퀴즈 풀기` & `[📝 4. 개념 퀴즈]` 탭)**:
+   - 학습자가 ID·비밀번호로 가입하면 공부실·실습실별 완료 상태, 과목별 진도, 마지막 학습 위치와 퀴즈 이력이 PostgreSQL에 저장됩니다. 관리자 화면에서 학습자 진도율과 응시 이력, 계정 비활성화 및 비밀번호 초기화를 관리합니다. 게스트 진도는 접속 세션 내에서 유지됩니다.
+6. **과목별 개념 퀴즈 및 통합 퀴즈**:
    - `[0] Python_Basics`~`[10] Streamlit_WebApp` 및 `SQL 기초`를 아우르는 **총 800문항**을 제공합니다. 기존 750문항과 v2.0 신규 단원별 5문항(50문항)을 포함합니다.
-   - 단원 내 `[📝 4. 개념 퀴즈]` 탭과 상단 글로벌 `[📝 퀴즈 풀기]` 모드에서 릴리즈 버전(`v1.0`~`v2.0`)·카테고리·난이도(`전체`/`쉬움`/`중간`/`어려움`) 필터링과 **`[출제하기]` 5문제 랜덤 추출(`st.session_state` 고정 및 다시 출제하기)**, 힌트 토글, 유연한 채점, 해설, 점수·정답률·다시풀기를 지원합니다.
+   - 공부실·실습실의 개념 퀴즈와 상단 통합 퀴즈에서 과목·카테고리·난이도(`전체`/`쉬움`/`중간`/`어려움`) 필터링과 **`[출제하기]` 5문제 랜덤 추출(`st.session_state` 고정 및 다시 출제하기)**, 힌트 토글, 유연한 채점, 해설, 점수·정답률·다시풀기를 지원합니다.
 
 ---
 
@@ -34,8 +34,15 @@ Code_Study/
 ├── requirements.txt            # 클라우드 배포용 의존성 목록
 ├── modules/
 │   ├── notebook_loader.py      # .ipynb 파서 및 커리큘럼 카탈로그
-│   ├── python_runner.py        # 파이썬 코드 안전 실행 & 시각화/표 캡처
+│   ├── platform_ui.py          # 공부실/실습실, 통계학 메뉴 및 진도 관리
+│   ├── python_execution.py     # 별도 격리 서비스의 Python 실행 커넥터
+│   ├── python_runner.py        # 격리 worker 내부의 코드 실행 & 시각화/표 캡처
+│   ├── account_store.py        # PostgreSQL 계정·학습 기록 저장
+│   ├── account_ui.py           # 학습자 로그인 및 관리자 Panel
+│   ├── db_config.py            # 서버 측 접속 설정
 │   ├── sql_runner.py           # DuckDB/SQLite 인메모리 쿼리 엔진
+│   ├── postgres_runner.py      # PostgreSQL 임시 스키마 실습 엔진
+│   ├── sql_study.py            # SQL 공부실 학습 자료
 │   ├── diff_viewer.py          # 사용자 코드 vs 정답 비교 (Diff Viewer)
 │   ├── quiz_manager.py         # 개념 퀴즈 v2 필터링, 5문제 랜덤 추출 및 유연한 채점 엔진
 │   └── quiz_bank/              # 개념 퀴즈 Bank (총 800문항)
@@ -58,13 +65,20 @@ Code_Study/
 │   └── [10] Streamlit_WebApp/   # 웹 UI·시각화·예측 모델 연결
 │
 ├── Study_Python_Answer/        # [관리자용/정답] 모든 실습의 모범 정답지 (.ipynb)
-├── Study_SQL/                  # [SQL] CH.2 쿼리 최적화·윈도우 함수 실습 자료
+├── Study_SQL/                  # SQL 교재 및 PostgreSQL 치트시트
+├── runner_service/             # 별도 Docker 호스트의 격리 코드 실행 서비스
 └── README.md                   # 프로젝트, 커리큘럼, Drive 동기화 및 백업 지침
 ```
 
 ---
 
 ## 🚀 배포 및 로컬 실행 방법
+
+- [PostgreSQL 계정·실습 DB 및 Streamlit Secrets 설정](운영문서/v3.0_배포_설정.md)
+- [별도 호스트의 Python 격리 실행 서비스](runner_service/README.md)
+- [v3.0 버전 설명 및 검증 상태](운영문서/버전_설명_v3.0_2026-12-21.md)
+
+로그인과 PostgreSQL 실습에는 관리자 DB 설정이 필요하며, Python 코드 실행에는 별도 Docker 실행 서비스의 HTTPS 연결 설정이 필요합니다.
 
 ### 1. Streamlit Community Cloud를 통한 무료 웹 호스팅 (추천)
 
@@ -76,7 +90,7 @@ Code_Study/
    - **Main file path**: `app.py`
    - **App URL**: 원하는 도메인 입력 (예: `code-study.streamlit.app`)
 4. **`Deploy!`** 버튼을 클릭하면 1~2분 내에 고유 URL이 발급되며 누구나 접속할 수 있습니다.
-5. 이후 GitHub에 `git push`할 때마다 웹사이트가 자동으로 업데이트됩니다.
+5. 운영 DB와 격리 Python 실행 서비스 설정 및 실제 동작 검증 후 GitHub `main` 업데이트로 배포합니다.
 
 ### 2. 로컬(Local)에서 실행하기
 

@@ -1,0 +1,4 @@
+*
+!requirements.txt
+!modules/python_runner.py
+!runner_service/worker.py
