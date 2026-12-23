@@ -284,6 +284,20 @@ CURRICULUM = {
                         "theory": STUDY_PY_DIR / "[5] EDA_Advanced" / "EDA_4_Multivariate_Correlation.ipynb",
                         "practice": STUDY_PY_DIR / "[5] EDA_Advanced" / "EDA_4_Multivariate_Correlation_Practice.ipynb",
                         "answer": STUDY_ANS_DIR / "EDA_4_Multivariate_Correlation_Answer.ipynb"
+                    },
+                    {
+                        "key": "product_analytics_1",
+                        "title": "5. 프로덕트 분석 핵심 지표 (Metrics)",
+                        "theory": STUDY_PY_DIR / "[5] EDA_Advanced" / "Product_Analytics_1_Metrics.ipynb",
+                        "practice": STUDY_PY_DIR / "[5] EDA_Advanced" / "Product_Analytics_1_Metrics_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Product_Analytics_1_Metrics_Answer.ipynb"
+                    },
+                    {
+                        "key": "product_analytics_2",
+                        "title": "6. 퍼널 및 코호트 분석 (Funnel & Cohort)",
+                        "theory": STUDY_PY_DIR / "[5] EDA_Advanced" / "Product_Analytics_2_Funnel_Cohort.ipynb",
+                        "practice": STUDY_PY_DIR / "[5] EDA_Advanced" / "Product_Analytics_2_Funnel_Cohort_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Product_Analytics_2_Funnel_Cohort_Answer.ipynb"
                     }
                 ]
             },
@@ -573,6 +587,20 @@ CURRICULUM = {
                         "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "Lv1_Python_1204_CH1_ML_Part3_Prediction_Practice.ipynb",
                         "answer": STUDY_ANS_DIR / "Lv1_Python_1204_CH1_ML_Part3_Prediction_Answer.ipynb",
                         "data_dir": STUDY_PY_DIR / "[7] Machine_Learning" / "data"
+                    },
+                    {
+                        "key": "studydata_churn_1",
+                        "title": "33. 학습 회원 이탈 예측 (Study Data)",
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "StudyData_Churn_1_Prediction.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "StudyData_Churn_1_Prediction_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "StudyData_Churn_1_Prediction_Answer.ipynb"
+                    },
+                    {
+                        "key": "studydata_churn_2",
+                        "title": "34. 이탈 예측의 불균형과 데이터 누수 방지",
+                        "theory": STUDY_PY_DIR / "[7] Machine_Learning" / "StudyData_Churn_2_Imbalance_Leakage.ipynb",
+                        "practice": STUDY_PY_DIR / "[7] Machine_Learning" / "StudyData_Churn_2_Imbalance_Leakage_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "StudyData_Churn_2_Imbalance_Leakage_Answer.ipynb"
                     }
                 ]
             },
@@ -608,6 +636,64 @@ CURRICULUM = {
                         "theory": STUDY_PY_DIR / "[8] Model_Evaluation" / "Lv1_Python_1120_logi_bc_P.ipynb",
                         "practice": STUDY_PY_DIR / "[8] Model_Evaluation" / "Lv1_Python_1120_logi_bc_P_Practice.ipynb",
                         "answer": STUDY_ANS_DIR / "Lv1_Python_1120_logi_bc_P_Answer.ipynb"
+                    }
+                ]
+            },
+            {
+                "id": "time_series",
+                "name": "📈 [9] 시계열 분석",
+                "units": [
+                    {
+                        "key": "timeseries_1",
+                        "title": "1. 시계열 기초와 데이터 탐색",
+                        "theory": STUDY_PY_DIR / "[9] Time_Series" / "TimeSeries_1_Basics.ipynb",
+                        "practice": STUDY_PY_DIR / "[9] Time_Series" / "TimeSeries_1_Basics_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "TimeSeries_1_Basics_Answer.ipynb",
+                        "data_dir": STUDY_PY_DIR / "[9] Time_Series" / "data"
+                    },
+                    {
+                        "key": "timeseries_2",
+                        "title": "2. 추세·계절성 분해 및 정상성",
+                        "theory": STUDY_PY_DIR / "[9] Time_Series" / "TimeSeries_2_Stationarity.ipynb",
+                        "practice": STUDY_PY_DIR / "[9] Time_Series" / "TimeSeries_2_Stationarity_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "TimeSeries_2_Stationarity_Answer.ipynb",
+                        "data_dir": STUDY_PY_DIR / "[9] Time_Series" / "data"
+                    },
+                    {
+                        "key": "timeseries_3",
+                        "title": "3. 시계열 예측 및 검증",
+                        "theory": STUDY_PY_DIR / "[9] Time_Series" / "TimeSeries_3_Forecasting.ipynb",
+                        "practice": STUDY_PY_DIR / "[9] Time_Series" / "TimeSeries_3_Forecasting_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "TimeSeries_3_Forecasting_Answer.ipynb",
+                        "data_dir": STUDY_PY_DIR / "[9] Time_Series" / "data"
+                    },
+                    {
+                        "key": "timeseries_4",
+                        "title": "4. 기온과 주가 시계열 응용",
+                        "theory": STUDY_PY_DIR / "[9] Time_Series" / "TimeSeries_4_Applications.ipynb",
+                        "practice": STUDY_PY_DIR / "[9] Time_Series" / "TimeSeries_4_Applications_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "TimeSeries_4_Applications_Answer.ipynb",
+                        "data_dir": STUDY_PY_DIR / "[9] Time_Series" / "data"
+                    }
+                ]
+            },
+            {
+                "id": "streamlit_webapp",
+                "name": "🌐 [10] Streamlit 웹앱 구현",
+                "units": [
+                    {
+                        "key": "streamlit_1",
+                        "title": "1. Streamlit 기초 UI와 데이터 시각화",
+                        "theory": STUDY_PY_DIR / "[10] Streamlit_WebApp" / "Streamlit_WebApp_1_UI_Visualization.ipynb",
+                        "practice": STUDY_PY_DIR / "[10] Streamlit_WebApp" / "Streamlit_WebApp_1_UI_Visualization_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Streamlit_WebApp_1_UI_Visualization_Answer.ipynb"
+                    },
+                    {
+                        "key": "streamlit_2",
+                        "title": "2. ML 모델을 Streamlit 예측 앱에 연결하기",
+                        "theory": STUDY_PY_DIR / "[10] Streamlit_WebApp" / "Streamlit_WebApp_2_Model_Integration.ipynb",
+                        "practice": STUDY_PY_DIR / "[10] Streamlit_WebApp" / "Streamlit_WebApp_2_Model_Integration_Practice.ipynb",
+                        "answer": STUDY_ANS_DIR / "Streamlit_WebApp_2_Model_Integration_Answer.ipynb"
                     }
                 ]
             }
@@ -875,6 +961,12 @@ def load_theory_content(unit_info: Dict[str, Any]) -> str:
         elif cell_type == "code":
             if text.strip():
                 md_parts.append(f"```python\n{text}\n```")
+                for output in cell.get("outputs", []):
+                    result = output.get("text") or output.get("data", {}).get("text/plain")
+                    if result:
+                        result_text = "".join(result) if isinstance(result, list) else str(result)
+                        if result_text.strip():
+                            md_parts.append(f"**저장된 실행 결과**\n```text\n{result_text[:5000]}\n```")
                 
     return "\n\n".join(md_parts)
 

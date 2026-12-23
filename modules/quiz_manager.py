@@ -2,9 +2,8 @@
 quiz_manager.py
 Code Study — 초보자 친화적 개념 퀴즈 Bank 및 유연한 채점 엔진 (v2)
 
-[0] Python Basics ~ [8] Model_Evaluation 및 SQL 기초를 커버하는
-10개 챕터별 모듈(총 750문항, easy/medium/hard 각 25문항)과
-난이도·릴리즈 버전(v1.0~v1.3) 필터링, 5문제 랜덤 추출 및 유연한 채점 로직을 제공합니다.
+기존 Python·SQL 750문항 및 v2.0 신규 단원 50문항을 제공하며,
+난이도·릴리즈 버전 필터링, 최대 5문제 랜덤 추출과 유연한 채점 로직을 제공합니다.
 """
 
 import random

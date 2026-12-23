@@ -1,6 +1,6 @@
 """
 modules/quiz_bank/__init__.py
-10개 챕터별 퀴즈 모듈(총 750문항)을 통합하여 QUIZ_BANK를 제공합니다.
+기존 750문항과 v2.0 신규 단원 50문항을 통합하여 QUIZ_BANK를 제공합니다.
 """
 
 from typing import Any, Dict, List
@@ -15,6 +15,9 @@ from .python_basics import QUESTIONS as PYTHON_BASICS_QUESTIONS
 from .sql import QUESTIONS as SQL_QUESTIONS
 from .statistics import QUESTIONS as STATISTICS_QUESTIONS
 from .visualization import QUESTIONS as VISUALIZATION_QUESTIONS
+from .analytics_churn_v20 import QUESTIONS as ANALYTICS_CHURN_V20_QUESTIONS
+from .time_series_v20 import QUESTIONS as TIME_SERIES_V20_QUESTIONS
+from .streamlit_webapp_v20 import QUESTIONS as STREAMLIT_WEBAPP_V20_QUESTIONS
 
 QUIZ_BANK: List[Dict[str, Any]] = [
     *PYTHON_BASICS_QUESTIONS,
@@ -27,6 +30,9 @@ QUIZ_BANK: List[Dict[str, Any]] = [
     *MACHINE_LEARNING_QUESTIONS,
     *MODEL_EVALUATION_QUESTIONS,
     *SQL_QUESTIONS,
+    *ANALYTICS_CHURN_V20_QUESTIONS,
+    *TIME_SERIES_V20_QUESTIONS,
+    *STREAMLIT_WEBAPP_V20_QUESTIONS,
 ]
 
 __all__ = ["QUIZ_BANK"]
